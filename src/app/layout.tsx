@@ -54,6 +54,9 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   formatDetection: { email: false, telephone: false },
+  other: {
+    "business-profile-verification": "L2aTRcHlWPtYn8Tal4WuWSmyNodHQ5vwuzwXcNYrRwQ",
+  },
 };
 
 export const viewport: Viewport = {
