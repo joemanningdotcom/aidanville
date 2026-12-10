@@ -18,7 +18,6 @@ export const site = {
   areaServed: ["Danville", "Alamo", "San Ramon", "Tri-Valley"] as const,
   // TODO(Joe): replace with the real inbox
   email: "hello@aidanville.com",
-  emailIsPlaceholder: true,
 };
 
 export const nav = [
