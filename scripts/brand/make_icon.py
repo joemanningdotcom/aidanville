@@ -27,7 +27,9 @@ def base(mode):
 def glyph(ch,sz):
     f=ImageFont.truetype(F%"Bold",sz); b=f.getbbox(ch)
     g=Image.new("L",(b[2]-b[0],b[3]-b[1]),0); ImageDraw.Draw(g).text((-b[0],-b[1]),ch,font=f,fill=255); return g
-def make(out,mode='square'):
+def make(out, mode="square", word=None):
+    if word is None:
+        word = G
     im=base(mode); d=ImageDraw.Draw(im)
     A=glyph("A",560); I=glyph("i",560)
     ah=A.size[1]; I=I.resize((round(I.size[0]*ah/I.size[1]),ah),Image.LANCZOS)
@@ -43,11 +45,12 @@ def make(out,mode='square'):
     top=(S-(h+44+dh))//2; Ax=L; Ix=R-I.size[0]
     im.paste(Image.new("RGBA",A.size,Y),(Ax,top),A); im.paste(Image.new("RGBA",I.size,Y),(Ix,top),I)
     x=L-bb[0][0]; y=top+h+44-f.getbbox("D")[1]
-    for c,ww in zip(text,w): d.text((x,y),c,font=f,fill=G); x+=ww+g2
+    for c,ww in zip(text,w): d.text((x,y),c,font=f,fill=word); x+=ww+g2
     im.save(out)
 
 
 GOLD = np.array([217, 162, 59], dtype=np.float32)
+CREAM = np.array([246, 240, 225], dtype=np.float32)
 
 
 def straighten_clear(im):
@@ -95,6 +98,38 @@ def crop_alpha(im, pad=8):
     right = min(im.width, right + pad)
     bottom = min(im.height, bottom + pad)
     return im.crop((left, top, right, bottom))
+
+
+def straighten_colors(im, colors):
+    """Snap antialiased edges back to straight brand colors."""
+    arr = np.array(im.convert("RGBA")).astype(np.float32)
+    alpha = arr[:, :, 3:4]
+    rgb = arr[:, :, :3]
+    coverage = alpha / 255.0
+    partial = (alpha[:, :, 0] > 0) & (alpha[:, :, 0] < 255)
+    best = np.full(alpha.shape[:2], 1e9)
+    pick = np.full(alpha.shape[:2], -1)
+    for index, color in enumerate(colors):
+        dist = np.abs(rgb - color * coverage).sum(axis=2)
+        better = partial & (dist < best)
+        best = np.where(better, dist, best)
+        pick = np.where(better, index, pick)
+    for index, color in enumerate(colors):
+        straight = np.abs(rgb - color).sum(axis=2)
+        fix = (pick == index) & (best + 12 < straight)
+        rgb[fix] = color
+    arr[:, :, :3] = rgb
+    arr[alpha[:, :, 0] < 8] = 0
+    return Image.fromarray(np.clip(np.rint(arr), 0, 255).astype(np.uint8), "RGBA")
+
+
+def write_dark_logo(brand):
+    """Transparent mark: gold Ai, cream DANVILLE, for the dark theme."""
+    clear_path = brand / "ai-clear-dark.png"
+    make(clear_path, "clear", word="#F6F0E1")
+    clear = straighten_colors(Image.open(clear_path), [GOLD, CREAM])
+    clear.save(clear_path)
+    return export_logo(clear, brand / "logo-dark.png")
 
 
 def export_logo(clear, out, height=384):
@@ -161,8 +196,10 @@ def main():
     square.resize((512, 512), Image.LANCZOS).save(brand / "icon-512.png", "PNG")
 
     logo_size = export_logo(clear, brand / "logo.png")
+    dark_size = write_dark_logo(brand)
     social(clear, brand / "og.png")
     print("logo", logo_size)
+    print("logo-dark", dark_size)
 
 
 if __name__ == "__main__":

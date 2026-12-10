@@ -7,9 +7,9 @@ import { HONEYPOT_FIELD } from "@/lib/honeypot";
 type FieldName = "name" | "business" | "email" | "message";
 
 const focusRing =
-  "outline-none focus-visible:border-oak focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream";
+  "outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
-const fieldClass = `min-h-12 w-full rounded-2xl border border-line bg-foam px-4 py-3 text-base text-oak placeholder:text-oak/55 ${focusRing}`;
+const fieldClass = `min-h-12 w-full rounded-2xl border border-line bg-card px-4 py-3 text-base text-ink ${focusRing}`;
 
 export function ContactForm() {
   const baseId = useId();
@@ -94,7 +94,7 @@ export function ContactForm() {
       </div>
 
       {formError ? (
-        <p role="alert" className="rounded-2xl border border-brick/30 bg-foam px-4 py-3 text-brick">
+        <p role="alert" className="rounded-2xl border border-brick/30 bg-card px-4 py-3 text-brick">
           {formError}
         </p>
       ) : null}
@@ -160,7 +160,7 @@ export function ContactForm() {
         >
           {status === "submitting" ? contact.sending : contact.submit}
         </button>
-        <p className="text-sm leading-relaxed">{contact.privacy}</p>
+        <p className="text-sm leading-relaxed text-muted">{contact.privacy}</p>
       </div>
     </form>
   );

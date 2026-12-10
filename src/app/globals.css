@@ -1,22 +1,65 @@
 @import "tailwindcss";
 
 @theme inline {
+  --color-canvas: var(--surface);
+  --color-canvas-deep: var(--surface-deep);
+  --color-card: var(--surface-card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--stroke);
+  --color-focus: var(--focus);
+  --color-brick: var(--brick);
   --color-cream: #fbf7ee;
   --color-cream-deep: #f3ecdf;
   --color-foam: #fffdf8;
   --color-oak: #2f4a3a;
   --color-oak-deep: #24382c;
-  --color-line: #e4d8c4;
   --color-gold: #d9a23b;
-  --color-brick: #7a322c;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark is the default, including before the boot script runs. */
+:root {
+  color-scheme: dark;
+  --surface: #1f3127;
+  --surface-deep: #18261f;
+  --surface-card: #2f4a3a;
+  --ink: #f6f0e1;
+  --muted: #d9d0be;
+  --stroke: #8aa394;
+  --focus: #d9a23b;
+  --brick: #f0b4a8;
+  --link: #d9a23b;
+  /* Page green on gold clears WCAG AA. Brand oak on this gold is 4.25:1. */
+  --button-bg: #d9a23b;
+  --button-fg: #1f3127;
+  --button-hover: #c9922e;
+  --selection-bg: #d9a23b;
+  --selection-fg: #1f3127;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --surface: #fbf7ee;
+  --surface-deep: #f3ecdf;
+  --surface-card: #fffdf8;
+  --ink: #2f4a3a;
+  --muted: #2f4a3a;
+  --stroke: #e4d8c4;
+  --focus: #2f4a3a;
+  --brick: #7a322c;
+  --link: #2f4a3a;
+  --button-bg: #2f4a3a;
+  --button-fg: #fbf7ee;
+  --button-hover: #24382c;
+  --selection-bg: #e7d3a1;
+  --selection-fg: #2f4a3a;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
-  color-scheme: light;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -26,15 +69,60 @@ html {
 }
 
 body {
-  background: #fbf7ee;
-  color: #2f4a3a;
+  background: var(--surface);
+  color: var(--ink);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
 }
 
+@layer base {
+  a:not(.btn-solid):not(.skip-link) {
+    color: var(--link);
+  }
+}
+
 ::selection {
-  background: #e7d3a1;
-  color: #2f4a3a;
+  background: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: rgb(47 74 58 / 55%);
+}
+
+html:not([data-theme="light"]) input:-webkit-autofill,
+html:not([data-theme="light"]) textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  box-shadow: 0 0 0 1000px var(--surface-card) inset;
+  transition: background-color 9999s ease-out;
+}
+
+.theme-logo-light {
+  display: none;
+}
+
+html[data-theme="light"] .theme-logo-dark {
+  display: none;
+}
+
+html[data-theme="light"] .theme-logo-light {
+  display: block;
+}
+
+.logo-plate {
+  background: transparent;
+}
+
+html[data-theme="light"] .logo-plate {
+  background: #f6f0e1;
 }
 
 @layer components {
@@ -45,15 +133,15 @@ body {
   z-index: 60;
   transform: translateY(-200%);
   border-radius: 9999px;
-  background: #2f4a3a;
-  color: #fbf7ee;
+  background: var(--button-bg);
+  color: var(--button-fg);
   padding: 0.75rem 1rem;
   font-weight: 700;
 }
 
 .skip-link:focus {
   transform: none;
-  outline: 2px solid #fbf7ee;
+  outline: 2px solid var(--button-fg);
   outline-offset: 3px;
 }
 
@@ -63,18 +151,18 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background: #2f4a3a;
+  background: var(--button-bg);
   padding: 0.75rem 1.35rem;
   font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.1;
-  color: #fbf7ee;
+  color: var(--button-fg);
   text-align: center;
 }
 
 .btn-solid:hover {
-  background: #24382c;
+  background: var(--button-hover);
 }
 
 .btn-solid:disabled {

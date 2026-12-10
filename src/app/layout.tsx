@@ -60,16 +60,24 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2F4A3A",
-  colorScheme: "light",
+  themeColor: "#1F3127",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
 
+const themeBoot = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light")t="dark";var d=document.documentElement;d.setAttribute("data-theme",t);d.style.colorScheme=t;var color=t==="light"?"#FBF7EE":"#1F3127";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",color);var s=document.querySelector('meta[name="color-scheme"]');if(s)s.setAttribute("content",t);}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${nunito.variable} ${sourceSans.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans text-oak">
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${nunito.variable} ${sourceSans.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col font-sans text-ink" suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream";
+  "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
 export default function ThanksPage() {
   return (

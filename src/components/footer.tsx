@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-5 px-5 py-12 sm:px-8">
         <Link
           href="/"
-          className="inline-flex rounded-xl bg-[#F6F0E1] px-2.5 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-oak"
+          className="logo-plate inline-flex rounded-xl px-2.5 py-1.5 outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-oak"
         >
           <Logo className="h-11 w-auto" />
         </Link>

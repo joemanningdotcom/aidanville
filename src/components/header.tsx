@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { hero, nav } from "@/config/site";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream";
+  "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -21,34 +22,31 @@ export function Header() {
   }, [open]);
 
   return (
-    <header id="top" className="sticky top-0 z-40 border-t-[3px] border-t-gold border-b border-b-line bg-cream">
+    <header id="top" className="sticky top-0 z-40 border-t-[3px] border-t-gold border-b border-b-line bg-canvas">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
         <Link href="/" className={`inline-flex rounded-md ${focusRing}`}>
           <Logo priority />
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Sections">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`rounded-md text-base font-semibold underline-offset-4 hover:underline ${focusRing}`}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link href="/#contact" className={`btn-solid ${focusRing}`}>
-            {hero.navCta}
-          </Link>
-        </nav>
-
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 lg:gap-6">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Sections">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`rounded-md text-base font-semibold underline-offset-4 hover:underline ${focusRing}`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <ThemeToggle />
           <Link href="/#contact" className={`btn-solid hidden sm:inline-flex ${focusRing}`}>
             {hero.navCta}
           </Link>
           <button
             type="button"
-            className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-foam text-oak ${focusRing}`}
+            className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-card text-ink lg:hidden ${focusRing}`}
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen((value) => !value)}
@@ -62,9 +60,12 @@ export function Header() {
       <nav
         id="site-menu"
         aria-label="Sections"
-        className={open ? "border-t border-line bg-cream lg:hidden" : "hidden"}
+        className={open ? "border-t border-line bg-canvas lg:hidden" : "hidden"}
       >
         <ul className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-3 sm:px-8">
+          <li className="px-3 py-2">
+            <ThemeToggle />
+          </li>
           {nav.map((item) => (
             <li key={item.href}>
               <Link

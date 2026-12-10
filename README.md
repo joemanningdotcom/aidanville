@@ -49,7 +49,7 @@ Visitor-facing words, prices, the photo, Ivan’s testimonial, and the public em
 
 ## Brand
 
-The logo is a gold `#D9A23B` **Ai** in Poppins Bold. The lowercase i, dot included, is scaled so its height matches the A. **DANVILLE** sits underneath in oak green `#2F4A3A` Poppins SemiBold, letter-spaced to the width of the Ai. The mark’s own background is cream `#F6F0E1`. Page chrome still uses cream `#FBF7EE`.
+The logo is a gold `#D9A23B` **Ai** in Poppins Bold. The lowercase i, dot included, is scaled so its height matches the A. **DANVILLE** sits underneath in oak green `#2F4A3A` Poppins SemiBold, letter-spaced to the width of the Ai. The mark’s own background is cream `#F6F0E1` on the square icon. The header logo is transparent. On the dark theme, DANVILLE is cream `#F6F0E1` (`public/brand/logo-dark.png`). The light page chrome is cream `#FBF7EE`. Dark is the default page background, `#1F3127`.
 
 The logo has no mountain, oak trees, oak leaves, concentric circles, or seal. The Town of Danville owns a registered oak-tree-in-circles mark.
 

@@ -12,7 +12,7 @@ import { ContactForm } from "@/components/contact-form";
 import { PeakMark } from "@/components/peak-mark";
 
 const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream";
+  "outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
 
 export function HomePage() {
   return (
@@ -46,15 +46,15 @@ export function HomePage() {
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             {whatIHelpWith.title}
           </h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed">{whatIHelpWith.intro}</p>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{whatIHelpWith.intro}</p>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {whatIHelpWith.items.map((item) => (
-              <li key={item.title} className="rounded-3xl border border-line bg-foam px-5 py-6 sm:px-6">
+              <li key={item.title} className="rounded-3xl border border-line bg-card px-5 py-6 sm:px-6">
                 <HelpIcon name={item.icon} />
                 <h3 className="font-display text-xl font-extrabold">{item.title}</h3>
-                <p className="mt-2 leading-relaxed">{item.body}</p>
+                <p className="mt-2 leading-relaxed text-muted">{item.body}</p>
                 {"examples" in item ? (
-                  <p className="mt-2 text-sm leading-relaxed">{item.examples}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.examples}</p>
                 ) : null}
               </li>
             ))}
@@ -62,18 +62,18 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id={howItWorks.id} className="scroll-mt-24 bg-cream-deep px-5 py-16 sm:px-8 md:py-24">
+      <section id={howItWorks.id} className="scroll-mt-24 bg-canvas-deep px-5 py-16 sm:px-8 md:py-24">
         <div className="mx-auto w-full max-w-6xl">
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             {howItWorks.title}
           </h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed">{howItWorks.intro}</p>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{howItWorks.intro}</p>
           <ul className="mt-10 grid gap-4 lg:grid-cols-3">
             {howItWorks.tiers.map((tier) => (
-              <li key={tier.name} className="flex flex-col rounded-3xl border border-line bg-foam px-6 py-7">
+              <li key={tier.name} className="flex flex-col rounded-3xl border border-line bg-card px-6 py-7">
                 <h3 className="font-display text-2xl font-extrabold">{tier.name}</h3>
                 <p className="mt-4 font-display text-3xl font-extrabold tracking-tight">{tier.price}</p>
-                <p className="mt-4 text-lg leading-relaxed">{tier.description}</p>
+                <p className="mt-4 text-lg leading-relaxed text-muted">{tier.description}</p>
               </li>
             ))}
           </ul>
@@ -103,7 +103,7 @@ export function HomePage() {
                 </span>
               </div>
             )}
-            <figcaption className={about.photo.isPlaceholder ? "mt-3 text-sm font-semibold" : "sr-only"}>
+            <figcaption className={about.photo.isPlaceholder ? "mt-3 text-sm font-semibold text-muted" : "sr-only"}>
               {about.photo.alt}
             </figcaption>
           </figure>
@@ -119,7 +119,7 @@ export function HomePage() {
             ))}
 
             {about.testimonial.isPlaceholder ? null : (
-              <figure className="mt-8 max-w-2xl border-l-4 border-gold bg-foam px-5 py-5 sm:px-6">
+              <figure className="mt-8 max-w-2xl border-l-4 border-gold bg-card px-5 py-5 sm:px-6">
                 <blockquote className="text-lg leading-relaxed">
                   <p>“{about.testimonial.quote}”</p>
                 </blockquote>
@@ -133,13 +133,13 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id={contact.id} className="scroll-mt-24 bg-cream-deep px-5 py-16 sm:px-8 md:py-24">
+      <section id={contact.id} className="scroll-mt-24 bg-canvas-deep px-5 py-16 sm:px-8 md:py-24">
         <div className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-16">
           <div>
             <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
               {contact.title}
             </h2>
-            <p className="mt-4 max-w-md text-lg leading-relaxed">{contact.intro}</p>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">{contact.intro}</p>
             <p className="mt-6 text-lg">
               {contact.mailtoLead}{" "}
               <a
@@ -196,8 +196,8 @@ const iconPaths: Record<HelpIconName, React.ReactNode> = {
   setup: (
     <>
       <path {...stroke} d="M4 8h16M4 16h16" />
-      <circle {...stroke} cx="9" cy="8" r="2.15" className="fill-foam" />
-      <circle {...stroke} cx="15" cy="16" r="2.15" className="fill-foam" />
+      <circle {...stroke} cx="9" cy="8" r="2.15" className="fill-card" />
+      <circle {...stroke} cx="15" cy="16" r="2.15" className="fill-card" />
     </>
   ),
   agents: (
