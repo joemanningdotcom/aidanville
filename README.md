@@ -1,2 +1,56 @@
-# aidanville
-AI Danville website (aidanville.com)
+# AI Danville
+
+Website for [AI Danville](https://aidanville.com), Joe Manning’s consultancy for small businesses in Danville, California.
+
+One page: what he fixes, three packages, a short about, and a contact form. Built with Next.js (App Router), TypeScript, and Tailwind. It deploys on Vercel with no extra config.
+
+## Develop
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+```bash
+npm run build
+npm start
+```
+
+## Deploy
+
+Connect this repo in Vercel. Framework preset: Next.js. Build command: `npm run build`. No environment variables are required for the first deploy.
+
+The public address is `https://aidanville.com` (`src/config/site.ts`). Until that domain is attached, the site lives on its `*.vercel.app` URL. The canonical link still points at aidanville.com. Open Graph images use the deployment URL so they load before DNS is ready.
+
+## Contact form
+
+The form posts to `POST /api/contact`. It checks the name, business, email, and message, and it ignores submissions that fill the hidden honeypot.
+
+- If `RESEND_API_KEY` and `CONTACT_TO_EMAIL` are **both** set, the note is emailed through the [Resend REST API](https://resend.com/docs/api-reference/emails/send-email) (`POST https://api.resend.com/emails`).
+- If either one is missing, the note is written to the server log (Vercel → Project → Logs) and the visitor still sees success.
+
+Optional `CONTACT_FROM_EMAIL` is the From address. It must be a sender you have verified in Resend. When it is unset, the from address is `AI Danville <hello@aidanville.com>`.
+
+Copy `.env.example` to `.env.local` for local trials. Do not commit real keys.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `RESEND_API_KEY` | only to send mail | Resend API key |
+| `CONTACT_TO_EMAIL` | only to send mail | Where chat requests are delivered |
+| `CONTACT_FROM_EMAIL` | no | Verified From address. Defaults to the inbox in `src/config/site.ts` |
+
+There is also a plain mailto link in the contact section, using the address in the config file.
+
+## Copy, prices, and placeholders
+
+Visitor-facing words, prices, the photo, Ivan’s testimonial, and the public email all live in [`src/config/site.ts`](src/config/site.ts). Search that file for `TODO(Joe)` before launch.
+
+## Brand
+
+Cream `#FBF7EE`, oak green `#2F4A3A`, golden-hills gold `#D9A23B`. The wordmark is Nunito: “Danville”, with the **a** and the **i** in gold. The mark above the word is a single gold line of Mount Diablo’s twin peaks (taller peak on the left).
+
+Do not add oak trees, oak leaves, concentric circles, or a seal. The Town of Danville owns a registered oak-tree-in-circles mark.
+
+Nunito (used on the social image) is under the SIL Open Font License. See `assets/OFL.txt`.

@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #fbf7ee;
+  --color-cream-deep: #f3ecdf;
+  --color-foam: #fffdf8;
+  --color-oak: #2f4a3a;
+  --color-oak-deep: #24382c;
+  --color-line: #e4d8c4;
+  --color-gold: #d9a23b;
+  --color-brick: #7a322c;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: #fbf7ee;
+  color: #2f4a3a;
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #e7d3a1;
+  color: #2f4a3a;
+}
+
+@layer components {
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 60;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background: #2f4a3a;
+  color: #fbf7ee;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid #fbf7ee;
+  outline-offset: 3px;
+}
+
+.btn-solid {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #2f4a3a;
+  padding: 0.75rem 1.35rem;
+  font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fbf7ee;
+  text-align: center;
+}
+
+.btn-solid:hover {
+  background: #24382c;
+}
+
+.btn-solid:disabled {
+  cursor: wait;
+  opacity: 0.85;
+}
+}
