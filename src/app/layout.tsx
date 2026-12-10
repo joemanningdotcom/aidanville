@@ -37,18 +37,27 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
     locale: "en_US",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — ${site.tagline}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
+    images: ["/twitter-image"],
   },
   robots: { index: true, follow: true },
   formatDetection: { email: false, telephone: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FBF7EE",
+  themeColor: "#2F4A3A",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,

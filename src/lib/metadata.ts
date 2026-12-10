@@ -1,21 +1,7 @@
 import { site } from "@/config/site";
 
-/**
- * Absolute URLs for images on this deployment.
- * Production prefers the attached domain (or the project’s vercel.app
- * host). Previews use that deployment’s host so cards load before
- * aidanville.com has DNS. The canonical link stays site.canonicalUrl.
- */
+/** Public site origin used for Open Graph, Twitter, and icon URLs. */
 export function getMetadataBase(): URL {
-  if (
-    process.env.VERCEL_ENV === "production" &&
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ) {
-    return new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
-  }
-  if (process.env.VERCEL_URL) {
-    return new URL(`https://${process.env.VERCEL_URL}`);
-  }
   return new URL(site.canonicalUrl);
 }
 

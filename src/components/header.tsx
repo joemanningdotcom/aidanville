@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { hero, nav } from "@/config/site";
-import { Wordmark } from "@/components/wordmark";
+import { Logo } from "@/components/logo";
 
 const focusRing =
   "outline-none focus-visible:ring-2 focus-visible:ring-oak focus-visible:ring-offset-2 focus-visible:ring-offset-cream";
@@ -23,8 +23,8 @@ export function Header() {
   return (
     <header id="top" className="sticky top-0 z-40 border-t-[3px] border-t-gold border-b border-b-line bg-cream">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
-        <Link href="/#top" className={`rounded-2xl ${focusRing}`}>
-          <Wordmark />
+        <Link href="/" className={`inline-flex rounded-md ${focusRing}`}>
+          <Logo priority />
         </Link>
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Sections">

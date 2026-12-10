@@ -22,7 +22,7 @@ npm start
 
 Connect this repo in Vercel. Framework preset: Next.js. Build command: `npm run build`. No environment variables are required for the first deploy.
 
-The public address is `https://aidanville.com` (`src/config/site.ts`). Until that domain is attached, the site lives on its `*.vercel.app` URL. The canonical link still points at aidanville.com. Open Graph images use the deployment URL so they load before DNS is ready.
+The public address is `https://aidanville.com` (`src/config/site.ts`). That host is `metadataBase` for Open Graph and Twitter images.
 
 ## Contact form
 
@@ -49,8 +49,8 @@ Visitor-facing words, prices, the photo, Ivan’s testimonial, and the public em
 
 ## Brand
 
-Cream `#FBF7EE`, oak green `#2F4A3A`, golden-hills gold `#D9A23B`. The wordmark is Nunito: “Danville”, with the **a** and the **i** in gold. The mark above the word is a single gold line of Mount Diablo’s twin peaks (taller peak on the left).
+The logo is a gold `#D9A23B` **Ai** in Poppins Bold. The lowercase i, dot included, is scaled so its height matches the A. **DANVILLE** sits underneath in oak green `#2F4A3A` Poppins SemiBold, letter-spaced to the width of the Ai. The mark’s own background is cream `#F6F0E1`. Page chrome still uses cream `#FBF7EE`.
 
-Do not add oak trees, oak leaves, concentric circles, or a seal. The Town of Danville owns a registered oak-tree-in-circles mark.
+The logo has no mountain, oak trees, oak leaves, concentric circles, or seal. The Town of Danville owns a registered oak-tree-in-circles mark.
 
-Nunito (used on the social image) is under the SIL Open Font License. See `assets/OFL.txt`.
+Regenerate the rasters with `python scripts/brand/make_icon.py` (Pillow and numpy). Poppins is under the SIL Open Font License. See `scripts/brand/fonts/OFL.txt`. Nunito, still used for display type, is under the same license. See `assets/OFL.txt`.
