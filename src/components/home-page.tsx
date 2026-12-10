@@ -84,28 +84,23 @@ export function HomePage() {
       <section id={about.id} className="scroll-mt-24 px-5 py-16 sm:px-8 md:py-24">
         <div className="mx-auto grid w-full max-w-6xl gap-10 md:grid-cols-[16rem_minmax(0,1fr)] md:items-start md:gap-14">
           <figure className="max-w-64">
-            {about.photo.src ? (
+            <div className="rounded-3xl bg-oak p-2.5 text-cream">
               <Image
                 src={about.photo.src}
                 alt={about.photo.alt}
-                width={640}
-                height={800}
-                className="aspect-[4/5] w-full rounded-3xl object-cover"
+                width={900}
+                height={1200}
+                sizes="256px"
+                className="aspect-[3/4] w-full rounded-2xl object-cover"
               />
-            ) : (
-              <div
-                aria-hidden="true"
-                className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 rounded-3xl bg-oak text-cream"
-              >
-                <PeakMark className="h-8 w-28 text-gold" strokeWidth={2.25} />
-                <span className="font-display text-6xl font-extrabold leading-none">
+              <div className="flex items-center justify-between gap-3 px-1.5 pb-1 pt-2.5">
+                <PeakMark className="h-5 w-16 text-gold" strokeWidth={2} />
+                <span className="font-display text-sm font-extrabold tracking-[0.16em]">
                   {about.photo.initials}
                 </span>
               </div>
-            )}
-            <figcaption className={about.photo.isPlaceholder ? "mt-3 text-sm font-semibold text-muted" : "sr-only"}>
-              {about.photo.alt}
-            </figcaption>
+            </div>
+            <figcaption className="mt-3 text-sm text-muted">{about.photo.caption}</figcaption>
           </figure>
 
           <div>

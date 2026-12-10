@@ -136,12 +136,11 @@ export const about = {
     "I’m Joe Manning, a Danville dad who helps his neighbors.",
     "If you run a shop, a clinic, a studio, or an office around town, I’ll set up everyday AI tools — ChatGPT, Claude, Gemini, Copilot, AI image generators, and the rest — and teach you and your staff to run them yourselves. I teach you to fish, in plain English, for a flat price.",
   ],
-  // TODO(Joe): replace this block with your photo. Put a file in public/ (for example public/joe.jpg) and set src to "/joe.jpg".
   photo: {
-    isPlaceholder: true,
+    src: "/brand/joe.jpg",
+    alt: "Joe Manning",
+    caption: "Joe Manning, Danville",
     initials: "JM",
-    alt: "Photo placeholder for Joe Manning",
-    src: null as string | null,
   },
   // TODO(Joe): replace with Ivan’s real words, then set isPlaceholder to false
   testimonial: {
