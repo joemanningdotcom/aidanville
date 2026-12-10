@@ -61,7 +61,7 @@ export const whatIHelpWith = {
     {
       icon: "tools",
       title: "Pick the right tools",
-      body: "Which of ChatGPT, Claude, Gemini, Copilot, Canva and the rest fit your business, which plans to pay for, and what to skip.",
+      body: "Which of ChatGPT, Claude, Gemini, Copilot, AI image generators and the rest fit your business, which plans to pay for, and what to skip.",
     },
     {
       icon: "setup",
@@ -76,7 +76,7 @@ export const whatIHelpWith = {
     {
       icon: "social",
       title: "Social media",
-      body: "A repeatable way to get a week of posts out of work you already did, in your voice, without an agency.",
+      body: "A repeatable way to get a week of posts out of work you already did, in your voice, with AI-made images, without an agency.",
     },
     {
       icon: "everyday",
@@ -134,7 +134,7 @@ export const about = {
   title: "About",
   paragraphs: [
     "I’m Joe Manning, a Danville dad who helps his neighbors.",
-    "If you run a shop, a clinic, a studio, or an office around town, I’ll set up everyday AI tools — ChatGPT, Claude, Gemini, Copilot, Canva, and the rest — and teach you and your staff to run them yourselves. I teach you to fish, in plain English, for a flat price.",
+    "If you run a shop, a clinic, a studio, or an office around town, I’ll set up everyday AI tools — ChatGPT, Claude, Gemini, Copilot, AI image generators, and the rest — and teach you and your staff to run them yourselves. I teach you to fish, in plain English, for a flat price.",
   ],
   // TODO(Joe): replace this block with your photo. Put a file in public/ (for example public/joe.jpg) and set src to "/joe.jpg".
   photo: {
