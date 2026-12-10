@@ -11,9 +11,9 @@ export const site = {
   /** Canonical domain. The first deploy will be a Vercel URL; this stays the public address. */
   domain: "aidanville.com",
   canonicalUrl: "https://aidanville.com",
-  tagline: "AI help for Danville small businesses",
+  tagline: "Get your AI freedom",
   description:
-    "Joe Manning helps small businesses in Danville, CA get their time back. He finds the busywork eating your week and sets up simple AI tools to handle it.",
+    "Get your AI freedom. Joe Manning helps small businesses in Danville, CA get real value from everyday AI tools, and teaches owners and staff to run them themselves.",
   copyrightYear: 2026,
   areaServed: ["Danville", "Alamo", "San Ramon", "Tri-Valley"] as const,
   // TODO(Joe): replace with the real inbox
@@ -21,7 +21,7 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/#what-i-fix", label: "What I fix" },
+  { href: "/#what-i-help-with", label: "What I help with" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
@@ -29,47 +29,76 @@ export const nav = [
 
 export const hero = {
   eyebrow: "Danville, California",
-  headline: "AI help for Danville small businesses",
-  subline:
-    "I’ll find the busywork eating your week and set up simple AI tools to handle it.",
+  headline: "Get your AI freedom.",
+  subline: "I don’t just set it up. I teach you to fish, so you run it yourself.",
   cta: "Book a free 20-min chat",
   navCta: "Book a chat",
 };
 
-export const whatIFix = {
-  id: "what-i-fix",
-  title: "What I fix",
-  intro: "The chores that quietly eat a small business’s week.",
+export const helpIconNames = [
+  "intro",
+  "tools",
+  "setup",
+  "agents",
+  "social",
+  "everyday",
+  "training",
+] as const;
+
+export type HelpIconName = (typeof helpIconNames)[number];
+
+export const whatIHelpWith = {
+  id: "what-i-help-with",
+  title: "What I help with",
+  intro: "Everyday AI tools, set up right and taught hands-on, until you don’t need me.",
   items: [
     {
-      title: "Email replies",
-      body: "The questions people ask you every day, drafted in your voice and ready for a quick yes.",
+      icon: "intro",
+      title: "Intro to AI",
+      body: "A hands-on start for you and your staff, built around the work you actually do.",
+      examples: "Which tools fit, first prompts, a short staff workshop.",
     },
     {
-      title: "Scheduling and booking",
-      body: "Customers pick a time that works, without the long back-and-forth.",
+      icon: "tools",
+      title: "Pick the right tools",
+      body: "Which of ChatGPT, Claude, Gemini, Copilot, Canva and the rest fit your business, which plans to pay for, and what to skip.",
     },
     {
-      title: "Follow-ups",
-      body: "Leads and past customers hear from you before they go quiet.",
+      icon: "setup",
+      title: "Set them up properly",
+      body: "Accounts, custom instructions, your brand voice, and connecting them to your email, calendar and files.",
     },
     {
-      title: "Reviews",
-      body: "Happy customers get a gentle nudge to say something nice in public.",
+      icon: "agents",
+      title: "AI agents and agent teams",
+      body: "Helpers that handle a repeating job, like answering inquiries or following up on quotes, and teams of them that hand work to each other. You approve anything that goes out under your name.",
     },
     {
-      title: "Social posts",
-      body: "A week of posts, drafted from work you already did.",
+      icon: "social",
+      title: "Social media",
+      body: "A repeatable way to get a week of posts out of work you already did, in your voice, without an agency.",
     },
     {
-      title: "Invoices",
-      body: "Bills go out on time, and a reminder follows if they sit unpaid.",
+      icon: "everyday",
+      title: "Everyday wins",
+      body: "Emails, quotes, flyers, review replies and meeting notes, done faster with tools you already own.",
     },
     {
-      title: "FAQs",
-      body: "The answers you repeat all day, written once and easy to find.",
+      icon: "training",
+      title: "Train your team",
+      body: "Hands-on sessions plus a one-page prompt cheat sheet for your business, so everyone can use it.",
     },
   ],
+} as const satisfies {
+  id: string;
+  title: string;
+  intro: string;
+  items: ReadonlyArray<{
+    icon: HelpIconName;
+    title: string;
+    body: string;
+    examples?: string;
+  }>;
 };
 
 export const howItWorks = {
@@ -90,7 +119,7 @@ export const howItWorks = {
       name: "Monthly care",
       price: "Starting at $200/mo",
       description:
-        "A retainer to keep it running, fix what breaks, and add one new thing a month.",
+        "A retainer to keep it running, fix what breaks, add one new thing a month, and keep you current: what’s new, what changed, and what’s worth turning on.",
     },
     {
       name: "Team training",
@@ -104,8 +133,8 @@ export const about = {
   id: "about",
   title: "About",
   paragraphs: [
-    "I’m Joe Manning, a Danville dad who works in AI for a living and helps his neighbors.",
-    "If you run a shop, a clinic, a studio, or an office around town, you already know which chores eat the week. I set up simple tools that take those on — in plain English, for a flat price.",
+    "I’m Joe Manning, a Danville dad who helps his neighbors.",
+    "If you run a shop, a clinic, a studio, or an office around town, I’ll set up everyday AI tools — ChatGPT, Claude, Gemini, Copilot, Canva, and the rest — and teach you and your staff to run them yourselves. I teach you to fish, in plain English, for a flat price.",
   ],
   // TODO(Joe): replace this block with your photo. Put a file in public/ (for example public/joe.jpg) and set src to "/joe.jpg".
   photo: {

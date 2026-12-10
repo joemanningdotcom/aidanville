@@ -113,7 +113,7 @@ def social(clear, out):
     target_h = 300
     scale = target_h / mark.size[1]
     mark = resize_rgba(mark, (round(mark.size[0] * scale), target_h))
-    tag = "AI help for Danville small businesses"
+    tag = "Get your AI freedom"
     draw = ImageDraw.Draw(im)
     size = 48
     font = ImageFont.truetype(F % "SemiBold", size)

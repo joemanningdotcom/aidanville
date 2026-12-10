@@ -1,5 +1,13 @@
 import Image from "next/image";
-import { about, contact, hero, howItWorks, site, whatIFix } from "@/config/site";
+import {
+  about,
+  contact,
+  hero,
+  howItWorks,
+  site,
+  whatIHelpWith,
+  type HelpIconName,
+} from "@/config/site";
 import { ContactForm } from "@/components/contact-form";
 import { PeakMark } from "@/components/peak-mark";
 
@@ -33,18 +41,21 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id={whatIFix.id} className="scroll-mt-24 px-5 py-16 sm:px-8 md:py-24">
+      <section id={whatIHelpWith.id} className="scroll-mt-24 px-5 py-16 sm:px-8 md:py-24">
         <div className="mx-auto w-full max-w-6xl">
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-            {whatIFix.title}
+            {whatIHelpWith.title}
           </h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed">{whatIFix.intro}</p>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed">{whatIHelpWith.intro}</p>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-            {whatIFix.items.map((item) => (
+            {whatIHelpWith.items.map((item) => (
               <li key={item.title} className="rounded-3xl border border-line bg-foam px-5 py-6 sm:px-6">
-                <span className="mb-4 block h-0.5 w-8 bg-gold" aria-hidden="true" />
+                <HelpIcon name={item.icon} />
                 <h3 className="font-display text-xl font-extrabold">{item.title}</h3>
                 <p className="mt-2 leading-relaxed">{item.body}</p>
+                {"examples" in item ? (
+                  <p className="mt-2 text-sm leading-relaxed">{item.examples}</p>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -107,20 +118,17 @@ export function HomePage() {
               </p>
             ))}
 
-            <figure className="mt-8 max-w-2xl border-l-4 border-gold bg-foam px-5 py-5 sm:px-6">
-              {about.testimonial.isPlaceholder ? (
-                <p className="text-sm font-extrabold uppercase tracking-[0.14em]">
-                  {about.testimonial.placeholderLabel}
-                </p>
-              ) : null}
-              <blockquote className="mt-2 text-lg leading-relaxed">
-                <p>“{about.testimonial.quote}”</p>
-              </blockquote>
-              <figcaption className="mt-4 font-semibold">
-                <cite className="not-italic">{about.testimonial.name}</cite>
-                <span className="font-normal"> — {about.testimonial.detail}</span>
-              </figcaption>
-            </figure>
+            {about.testimonial.isPlaceholder ? null : (
+              <figure className="mt-8 max-w-2xl border-l-4 border-gold bg-foam px-5 py-5 sm:px-6">
+                <blockquote className="text-lg leading-relaxed">
+                  <p>“{about.testimonial.quote}”</p>
+                </blockquote>
+                <figcaption className="mt-4 font-semibold">
+                  <cite className="not-italic">{about.testimonial.name}</cite>
+                  <span className="font-normal"> — {about.testimonial.detail}</span>
+                </figcaption>
+              </figure>
+            )}
           </div>
         </div>
       </section>
@@ -148,3 +156,76 @@ export function HomePage() {
     </>
   );
 }
+
+function HelpIcon({ name }: { name: HelpIconName }) {
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="mb-4 text-gold"
+    >
+      {iconPaths[name]}
+    </svg>
+  );
+}
+
+const stroke = {
+  stroke: "currentColor",
+  strokeWidth: 1.6,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+};
+
+const iconPaths: Record<HelpIconName, React.ReactNode> = {
+  intro: (
+    <path
+      {...stroke}
+      d="M12 3.2l1.15 4.35L17.5 8.7l-4.35 1.15L12 14.2l-1.15-4.35L6.5 8.7l4.35-1.15L12 3.2zM17.2 14.6l.55 2.05 2.05.55-2.05.55-.55 2.05-.55-2.05-2.05-.55 2.05-.55.55-2.05z"
+    />
+  ),
+  tools: (
+    <>
+      <path {...stroke} d="M9 6.5h10.5M9 12h10.5M9 17.5h10.5" />
+      <path {...stroke} d="M4.2 6.7l1.15 1.15 2.15-2.3M4.2 12.2l1.15 1.15 2.15-2.3" />
+      <rect {...stroke} x="4.1" y="16.1" width="3.1" height="3.1" rx="0.6" />
+    </>
+  ),
+  setup: (
+    <>
+      <path {...stroke} d="M4 8h16M4 16h16" />
+      <circle {...stroke} cx="9" cy="8" r="2.15" className="fill-foam" />
+      <circle {...stroke} cx="15" cy="16" r="2.15" className="fill-foam" />
+    </>
+  ),
+  agents: (
+    <>
+      <rect {...stroke} x="2.4" y="6.5" width="6.6" height="11" rx="1.4" />
+      <rect {...stroke} x="15" y="6.5" width="6.6" height="11" rx="1.4" />
+      <path {...stroke} d="M9.4 12h4.4M12 10.1L14.1 12 12 13.9" />
+    </>
+  ),
+  social: (
+    <>
+      <rect {...stroke} x="3.5" y="4" width="17" height="16" rx="2" />
+      <path {...stroke} d="M7 15.4l2.7-2.7 2 2 2.3-2.3L17 15.4" />
+      <circle cx="8.4" cy="8.3" r="1.05" fill="currentColor" />
+    </>
+  ),
+  everyday: (
+    <>
+      <rect {...stroke} x="3" y="5.5" width="18" height="13" rx="1.6" />
+      <path {...stroke} d="M4.2 7.2L12 12.4l7.8-5.2" />
+    </>
+  ),
+  training: (
+    <>
+      <circle {...stroke} cx="8" cy="8" r="2.15" />
+      <path {...stroke} d="M3.7 17.6c.45-2.55 2.05-3.9 4.3-3.9s3.85 1.35 4.3 3.9" />
+      <circle {...stroke} cx="16.2" cy="8.7" r="1.7" />
+      <path {...stroke} d="M13.3 17.6c.3-1.9 1.45-3 2.9-3s2.6 1.1 2.9 3" />
+    </>
+  ),
+};
