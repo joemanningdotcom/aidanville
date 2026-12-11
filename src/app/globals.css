@@ -37,6 +37,11 @@
   --button-hover: #c9922e;
   --selection-bg: #d9a23b;
   --selection-fg: #1f3127;
+  --slider-empty: #24382c;
+  --slider-fill: #d9a23b;
+  --slider-thumb: #d9a23b;
+  --slider-thumb-ring: #1f3127;
+  --slider-border: #8aa394;
 }
 
 html[data-theme="light"] {
@@ -55,6 +60,11 @@ html[data-theme="light"] {
   --button-hover: #24382c;
   --selection-bg: #e7d3a1;
   --selection-fg: #2f4a3a;
+  --slider-empty: #e4d8c4;
+  --slider-fill: #2f4a3a;
+  --slider-thumb: #2f4a3a;
+  --slider-thumb-ring: #d9a23b;
+  --slider-border: #2f4a3a;
 }
 
 html {
@@ -168,5 +178,75 @@ html[data-theme="light"] .logo-plate {
 .btn-solid:disabled {
   cursor: wait;
   opacity: 0.85;
+}
+
+.hour-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hour-slider:focus {
+  outline: none;
+}
+
+.hour-slider:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+
+.hour-slider::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-fill) var(--fill, 0%),
+    var(--slider-empty) var(--fill, 0%)
+  );
+  box-shadow: inset 0 0 0 2px var(--slider-border);
+}
+
+.hour-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.5rem;
+  width: 1.5rem;
+  margin-top: -0.5rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--slider-thumb);
+  box-shadow: 0 0 0 3px var(--slider-thumb-ring);
+}
+
+.hour-slider::-moz-range-track {
+  height: 0.5rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--slider-empty);
+  box-shadow: inset 0 0 0 2px var(--slider-border);
+}
+
+.hour-slider::-moz-range-progress {
+  height: 0.5rem;
+  border-radius: 9999px 0 0 9999px;
+  background: var(--slider-fill);
+}
+
+.hour-slider::-moz-range-thumb {
+  height: 1.5rem;
+  width: 1.5rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--slider-thumb);
+  box-shadow: 0 0 0 3px var(--slider-thumb-ring);
+}
+
+.hour-slider::-moz-focus-outer {
+  border: 0;
 }
 }

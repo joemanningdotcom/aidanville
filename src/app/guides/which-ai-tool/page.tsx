@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { aiTimeSaver } from "@/config/ai-time-saver";
 import { contact, site } from "@/config/site";
 import {
   aiToolJobs,
@@ -76,6 +77,21 @@ export default function WhichAiToolPage() {
             <p className="mt-4 text-lg leading-relaxed">{whichAiTool.second}</p>
             <p className="mt-4 text-lg font-semibold leading-relaxed">{whichAiTool.positioning}</p>
           </header>
+
+          <aside className="mt-8 max-w-3xl rounded-3xl border border-line bg-card px-5 py-5">
+            <p className="font-display text-sm font-extrabold uppercase tracking-[0.16em]">
+              {aiTimeSaver.guideCallout.kicker}
+            </p>
+            <p className="mt-2 font-display text-xl font-extrabold leading-snug">
+              <Link
+                href={aiTimeSaver.path}
+                className={`rounded-md underline-offset-4 hover:underline ${focusRing}`}
+              >
+                {aiTimeSaver.title}
+              </Link>
+            </p>
+            <p className="mt-2 leading-relaxed text-muted">{aiTimeSaver.guideCallout.body}</p>
+          </aside>
 
           <nav className="mt-8 max-w-3xl" aria-label="On this page">
             <ul className="flex flex-wrap gap-x-4 gap-y-2 text-base font-semibold">
@@ -206,6 +222,14 @@ export default function WhichAiToolPage() {
               </Link>
             </p>
             <p className="mt-4 text-muted">{whichAiTool.cta.note}</p>
+            <p className="mt-2">
+              <Link
+                href={aiTimeSaver.path}
+                className={`rounded-md font-semibold underline underline-offset-4 ${focusRing}`}
+              >
+                {aiTimeSaver.title}
+              </Link>
+            </p>
             <p className="mt-2 text-muted">
               {contact.mailtoLead}{" "}
               <a

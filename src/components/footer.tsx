@@ -1,6 +1,17 @@
 import Link from "next/link";
-import { footer, site } from "@/config/site";
 import { Logo } from "@/components/logo";
+import { aiTimeSaver } from "@/config/ai-time-saver";
+import { footer, hero, site } from "@/config/site";
+import { whichAiTool } from "@/config/which-ai-tool";
+
+const footerLink =
+  "rounded-md font-semibold text-cream underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-oak";
+
+const footerLinks = [
+  { href: whichAiTool.path, label: whichAiTool.title },
+  { href: aiTimeSaver.path, label: aiTimeSaver.title },
+  { href: "/#contact", label: hero.cta },
+] as const;
 
 export function Footer() {
   return (
@@ -12,6 +23,17 @@ export function Footer() {
         >
           <Logo className="h-11 w-auto" />
         </Link>
+        <nav aria-label="On this site">
+          <ul className="flex flex-col gap-2">
+            {footerLinks.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={footerLink}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <p className="max-w-xl text-lg leading-relaxed">{footer.serving}</p>
         <p className="text-sm font-semibold">
           © {site.copyrightYear} {site.name}

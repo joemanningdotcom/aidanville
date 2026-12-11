@@ -9,6 +9,7 @@ import {
   whatIHelpWith,
   type HelpIconName,
 } from "@/config/site";
+import { aiTimeSaver } from "@/config/ai-time-saver";
 import { whichAiTool } from "@/config/which-ai-tool";
 import { ContactForm } from "@/components/contact-form";
 import { PeakMark } from "@/components/peak-mark";
@@ -34,20 +35,36 @@ export function HomePage() {
                 {hero.cta}
               </a>
             </div>
-            <aside className="mt-8 max-w-xl rounded-3xl border border-line bg-card px-5 py-5">
-              <p className="font-display text-sm font-extrabold uppercase tracking-[0.16em]">
-                {whichAiTool.homeCallout.kicker}
-              </p>
-              <p className="mt-2 font-display text-xl font-extrabold leading-snug">
-                <Link
-                  href={whichAiTool.path}
-                  className={`rounded-md underline-offset-4 hover:underline ${focusRing}`}
-                >
-                  {whichAiTool.title}
-                </Link>
-              </p>
-              <p className="mt-2 leading-relaxed text-muted">{whichAiTool.homeCallout.body}</p>
-            </aside>
+            <div className="mt-8 flex max-w-xl flex-col gap-4">
+              <aside className="rounded-3xl border border-line bg-card px-5 py-5">
+                <p className="font-display text-sm font-extrabold uppercase tracking-[0.16em]">
+                  {whichAiTool.homeCallout.kicker}
+                </p>
+                <p className="mt-2 font-display text-xl font-extrabold leading-snug">
+                  <Link
+                    href={whichAiTool.path}
+                    className={`rounded-md underline-offset-4 hover:underline ${focusRing}`}
+                  >
+                    {whichAiTool.title}
+                  </Link>
+                </p>
+                <p className="mt-2 leading-relaxed text-muted">{whichAiTool.homeCallout.body}</p>
+              </aside>
+              <aside className="rounded-3xl border border-line bg-card px-5 py-5">
+                <p className="font-display text-sm font-extrabold uppercase tracking-[0.16em]">
+                  {aiTimeSaver.homeCallout.kicker}
+                </p>
+                <p className="mt-2 font-display text-xl font-extrabold leading-snug">
+                  <Link
+                    href={aiTimeSaver.path}
+                    className={`rounded-md underline-offset-4 hover:underline ${focusRing}`}
+                  >
+                    {aiTimeSaver.title}
+                  </Link>
+                </p>
+                <p className="mt-2 leading-relaxed text-muted">{aiTimeSaver.homeCallout.body}</p>
+              </aside>
+            </div>
           </div>
           <PeakMark
             className="order-1 h-24 w-full text-gold sm:h-28 lg:order-2 lg:h-44"

@@ -24,6 +24,7 @@ export const nav = [
   { href: "/#what-i-help-with", label: "What I help with" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#about", label: "About" },
+  { href: "/tools/ai-time-saver", label: "Time saver" },
   { href: "/#contact", label: "Contact" },
 ] as const;
 
