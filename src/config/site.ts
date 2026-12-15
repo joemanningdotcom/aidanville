@@ -130,6 +130,19 @@ export const howItWorks = {
   ],
 };
 
+export function offerTier(name: (typeof howItWorks.tiers)[number]["name"]) {
+  const tier = howItWorks.tiers.find((item) => item.name === name);
+  if (!tier) {
+    throw new Error(`Missing pricing tier: ${name}`);
+  }
+  return tier;
+}
+
+/** Schema.org priceRange. Tracks the Setup tier so the public price has one source. */
+export function servicePriceRange(): string {
+  return offerTier("Setup").price;
+}
+
 export const about = {
   id: "about",
   title: "About",
@@ -198,6 +211,7 @@ export const thanks = {
 
 export const footer = {
   serving: "Serving Danville, Alamo, San Ramon & the Tri-Valley.",
+  areasLabel: "Areas we serve",
 };
 
 export const notFoundCopy = {

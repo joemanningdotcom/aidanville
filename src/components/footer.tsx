@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { aiHelpTowns } from "@/config/ai-help";
 import { aiTimeSaver } from "@/config/ai-time-saver";
 import { footer, hero, site } from "@/config/site";
 import { whichAiTool } from "@/config/which-ai-tool";
@@ -29,6 +30,20 @@ export function Footer() {
               <li key={item.href}>
                 <Link href={item.href} className={footerLink}>
                   {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-labelledby="areas-we-serve">
+          <p id="areas-we-serve" className="font-semibold">
+            {footer.areasLabel}
+          </p>
+          <ul className="mt-2 flex flex-row flex-wrap gap-x-5 gap-y-2">
+            {aiHelpTowns.map((town) => (
+              <li key={town.slug}>
+                <Link href={town.path} className={footerLink}>
+                  {town.name}
                 </Link>
               </li>
             ))}
