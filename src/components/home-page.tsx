@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { gyms } from "@/config/gyms";
 import {
   about,
   contact,
@@ -9,6 +10,7 @@ import {
   whatIHelpWith,
   type HelpIconName,
 } from "@/config/site";
+import { PriceLadder } from "@/components/price-ladder";
 import { aiTimeSaver } from "@/config/ai-time-saver";
 import { whichAiTool } from "@/config/which-ai-tool";
 import { ContactForm } from "@/components/contact-form";
@@ -101,16 +103,16 @@ export function HomePage() {
             {howItWorks.title}
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{howItWorks.intro}</p>
-          <ul className="mt-10 grid gap-4 lg:grid-cols-3">
-            {howItWorks.tiers.map((tier) => (
-              <li key={tier.name} className="flex flex-col rounded-3xl border border-line bg-card px-6 py-7">
-                <h3 className="font-display text-2xl font-extrabold">{tier.name}</h3>
-                <p className="mt-4 font-display text-3xl font-extrabold tracking-tight">{tier.price}</p>
-                <p className="mt-4 text-lg leading-relaxed text-muted">{tier.description}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 max-w-2xl text-lg font-semibold leading-relaxed">{howItWorks.footnote}</p>
+          <PriceLadder />
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed">
+            Run a gym or a studio in Danville or the Tri-Valley?{" "}
+            <Link href={gyms.path} className={`rounded-md font-semibold underline underline-offset-4 ${focusRing}`}>
+              {gyms.linkLabel}
+            </Link>{" "}
+            follows up with every trial, nudges every no-show, and asks for a review after a member’s
+            third visit.
+          </p>
+          <p className="mt-4 max-w-2xl text-lg font-semibold leading-relaxed">{howItWorks.footnote}</p>
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { aiHelpTowns } from "@/config/ai-help";
 import { aiTimeSaver } from "@/config/ai-time-saver";
+import { gyms } from "@/config/gyms";
 import { footer, hero, site } from "@/config/site";
 import { whichAiTool } from "@/config/which-ai-tool";
 
@@ -9,6 +10,7 @@ const footerLink =
   "rounded-md font-semibold text-cream underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-oak";
 
 const footerLinks = [
+  { href: gyms.path, label: gyms.navLabel },
   { href: whichAiTool.path, label: whichAiTool.title },
   { href: aiTimeSaver.path, label: aiTimeSaver.title },
   { href: "/#contact", label: hero.cta },

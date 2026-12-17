@@ -1,4 +1,5 @@
-import { howItWorks, offerTier, site } from "@/config/site";
+import { gyms } from "@/config/gyms";
+import { pricingAnswer, site } from "@/config/site";
 
 /**
  * Local landing pages for nearby towns.
@@ -33,6 +34,12 @@ export type AiHelpTown = {
   ctaBody: string;
   relatedLead: string;
   areaServed: readonly string[];
+  niche?: {
+    before: string;
+    href: string;
+    label: string;
+    after: string;
+  };
 };
 
 export const aiHelpSections = {
@@ -52,20 +59,6 @@ export function aiHelpUrl(path: string): string {
   return `${site.canonicalUrl}${path}`;
 }
 
-function priceAnswer(opening: string): string {
-  const setup = offerTier("Setup");
-  const care = offerTier("Monthly care");
-  const training = offerTier("Team training");
-
-  return [
-    opening,
-    `${setup.name} is ${setup.price}. ${setup.description}`,
-    `${care.name} is ${care.price}. ${care.description}`,
-    `${training.name} is ${training.price}. ${training.description}`,
-    howItWorks.footnote,
-  ].join(" ");
-}
-
 export const aiHelpHub = {
   path: "/ai-help",
   title: "AI help for small businesses in the Tri-Valley",
@@ -78,7 +71,7 @@ export const aiHelpHub = {
   ],
   townsLead: "Each page is written for the businesses that actually operate there.",
   also: "Dublin, Pleasanton, and Blackhawk and Diablo do not need a separate pitch. The help is the same. You and I name the two or three chores that eat the week, I set them up, and you learn to run them. Say the town when you book a chat.",
-  pricingLead: "The public starting prices are the same in every town I serve.",
+  pricingLead: "The public prices are the same in every town I serve.",
   ctaBody: "Say which town you are in, and which chore eats the week.",
   relatedLead:
     "Two free pages, if you want to look before you write: a cautious hour estimate, and a plain comparison of the everyday tools.",
@@ -144,11 +137,11 @@ export const aiHelpTowns = [
       },
       {
         title: "After that",
-        body: "Some owners stop there. Some want monthly care, so it keeps running and we add one new thing when you are ready. If the staff should learn it too, that is a hands-on session, not a slide deck.",
+        body: "Some owners stop there. Some want Care, so it keeps running, with fixes and a short monthly check-in. Care Plus adds one new small automation each quarter. If the staff should learn it too, that is a hands-on session, not a slide deck.",
       },
     ],
     pricingLead:
-      "A single Danville shop usually starts with setup, then decides on monthly care after running it for a bit.",
+      "A single Danville shop usually starts with Quick Win or Full Setup, then decides on Care after running it for a bit.",
     faqs: [
       {
         question: "Do I need to be good with computers?",
@@ -157,7 +150,7 @@ export const aiHelpTowns = [
       },
       {
         question: "Is this billed by the hour?",
-        answer: priceAnswer("No. A Danville shop should know the price before we start."),
+        answer: pricingAnswer("No. A Danville shop should know the price before we start."),
       },
       {
         question: "What kinds of Danville businesses is this for?",
@@ -172,6 +165,12 @@ export const aiHelpTowns = [
     ],
     nearbyLead:
       "Alamo and San Ramon have their own pages. I also work with owners in Dublin, Pleasanton, and Blackhawk and Diablo. Book a chat and name the town.",
+    niche: {
+      before: "Run a gym or a studio?",
+      href: gyms.path,
+      label: gyms.linkLabel,
+      after: "covers trial follow-ups, no-shows, and a review ask after the third visit.",
+    },
     ctaBody:
       "Bring one chore from the shop. The missed call, the reminder, or the review you keep meaning to ask for.",
     relatedLead:
@@ -228,11 +227,11 @@ export const aiHelpTowns = [
       },
       {
         title: "Only if you want a second chapter",
-        body: "Monthly care keeps an eye on it, fixes what breaks, and adds one new chore when you are ready. Training is there if a spouse, an office manager, or a tech should be able to run it too.",
+        body: "Care keeps an eye on it and fixes what breaks. Care Plus adds one new small automation each quarter. Training is there if a spouse, an office manager, or a tech should be able to run it too.",
       },
     ],
     pricingLead:
-      "A one-truck shop and a small office in a center usually start with the same flat setup. Monthly care is for when you do not want to be the person who notices something broke.",
+      "A one-truck shop and a small office in a center usually start with the same fixed setup. Care is for when you do not want to be the person who notices something broke.",
     faqs: [
       {
         question: "I am on job sites all day. Is this still for me?",
@@ -241,7 +240,7 @@ export const aiHelpTowns = [
       },
       {
         question: "Do you charge by the hour while the work is happening?",
-        answer: priceAnswer("No. There is no meter running while you are on a job."),
+        answer: pricingAnswer("No. There is no meter running while you are on a job."),
       },
       {
         question: "We are a two-person shop. Is that too small?",
@@ -311,11 +310,11 @@ export const aiHelpTowns = [
       },
       {
         title: "Care and training, separately",
-        body: "Monthly care is there if you want it kept current and fixed when something breaks. Team training is its own session when more than the owner should know how. You can take setup alone, or add either of the others.",
+        body: "Care is there if you want it kept current and fixed when something breaks. Care Plus adds one small automation each quarter. Team training is its own session when more than the owner should know how. You can take setup alone, or add either of the others.",
       },
     ],
     pricingLead:
-      "A practice or a studio with a front desk often wants setup, plus a training session so the person who answers the phone can run it. Monthly care is optional upkeep.",
+      "A practice or a studio with a front desk often wants a setup, plus a training session so the person who answers the phone can run it. Care is optional upkeep.",
     faqs: [
       {
         question: "Can my front desk learn this, or only me?",
@@ -324,7 +323,7 @@ export const aiHelpTowns = [
       },
       {
         question: "Is the monthly fee an hourly bill in disguise?",
-        answer: priceAnswer("No. You can stop after setup."),
+        answer: pricingAnswer("No. You can stop after setup."),
       },
       {
         question: "We are a family practice, not a software company. Does that matter?",

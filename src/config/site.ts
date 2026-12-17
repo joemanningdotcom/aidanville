@@ -102,45 +102,138 @@ export const whatIHelpWith = {
   }>;
 };
 
+/** Public floor. Private rates are not published on this site. */
+export const publicPriceFloor = "from $500";
+
+export type OfferGroup = "setup" | "care" | "optional";
+
+export type OfferBilling = "once" | "month" | "session";
+
+export type Offer = {
+  id: "quick-win" | "full-setup" | "care" | "care-plus" | "training" | "tasks";
+  group: OfferGroup;
+  name: string;
+  price: string;
+  priceNote?: string;
+  /** How the price reads in a sentence: "Quick Win is $500 fixed." */
+  pricePhrase: string;
+  description: string;
+  amount: number;
+  billing: OfferBilling;
+};
+
+export const pricingGroups = [
+  { id: "setup", label: "Setup" },
+  { id: "care", label: "Care" },
+  { id: "optional", label: "Also available" },
+] as const satisfies readonly { id: OfferGroup; label: string }[];
+
 export const howItWorks = {
   id: "how-it-works",
   title: "How it works",
-  intro: "Three ways to work together.",
+  intro: "We name the chores, I set them up, and I teach you to run them. Fixed prices, agreed before we start.",
   footnote:
-    "Not hourly. We’ll agree the real number before any work starts.",
-  // TODO(Joe): confirm prices
+    "Not hourly. Extra work is a new fixed-price add-on. We’ll agree the price before any work starts.",
   tiers: [
     {
-      name: "Setup",
-      price: "Starting at $500",
-      description:
-        "A flat fee to find and automate your 2–3 biggest time-wasters.",
+      id: "quick-win",
+      group: "setup",
+      name: "Quick Win",
+      price: "$500",
+      priceNote: "fixed",
+      pricePhrase: "$500 fixed",
+      description: "Two automations, live in 1 week, with a 30-minute handoff.",
+      amount: 500,
+      billing: "once",
     },
     {
-      name: "Monthly care",
-      price: "Starting at $200/mo",
+      id: "full-setup",
+      group: "setup",
+      name: "Full Setup",
+      price: "$900",
+      priceNote: "fixed",
+      pricePhrase: "$900 fixed",
       description:
-        "A retainer to keep it running, fix what breaks, add one new thing a month, and keep you current: what’s new, what changed, and what’s worth turning on.",
+        "Three automations plus one answers bot (an FAQ and booking helper), live in 2 weeks, with a 60-minute handoff.",
+      amount: 900,
+      billing: "once",
     },
     {
+      id: "care",
+      group: "care",
+      name: "Care",
+      price: "$200/mo",
+      pricePhrase: "$200/mo",
+      description:
+        "Monitoring, fixes, and small tweaks (up to 2 hours), plus a monthly 15-minute check-in.",
+      amount: 200,
+      billing: "month",
+    },
+    {
+      id: "care-plus",
+      group: "care",
+      name: "Care Plus",
+      price: "$350/mo",
+      pricePhrase: "$350/mo",
+      description:
+        "Everything in Care, plus one new small automation per quarter and priority same-day fixes.",
+      amount: 350,
+      billing: "month",
+    },
+    {
+      id: "training",
+      group: "optional",
       name: "Team training",
-      price: "Ask",
-      description: "Hands-on sessions for your staff.",
+      price: "$300",
+      priceNote: "per 90-min session",
+      pricePhrase: "$300 per 90-min session",
+      description: "Optional. On-site, up to 8 people, with a one-page cheat sheet.",
+      amount: 300,
+      billing: "session",
+    },
+    {
+      id: "tasks",
+      group: "optional",
+      name: "Talk to your to-do list",
+      price: "$150",
+      priceNote: "add-on to any setup",
+      pricePhrase: "a $150 add-on to any setup",
+      description:
+        "AI task management. Say a reminder to the AI assistant you already use, and it lands in your task app with the right date.",
+      amount: 150,
+      billing: "once",
     },
   ],
+} as const satisfies {
+  id: string;
+  title: string;
+  intro: string;
+  footnote: string;
+  tiers: readonly Offer[];
 };
 
-export function offerTier(name: (typeof howItWorks.tiers)[number]["name"]) {
-  const tier = howItWorks.tiers.find((item) => item.name === name);
+export type PriceTier = (typeof howItWorks.tiers)[number];
+
+export function offerById(id: Offer["id"]): PriceTier {
+  const tier = howItWorks.tiers.find((item) => item.id === id);
   if (!tier) {
-    throw new Error(`Missing pricing tier: ${name}`);
+    throw new Error(`Missing offer: ${id}`);
   }
   return tier;
 }
 
-/** Schema.org priceRange. Tracks the Setup tier so the public price has one source. */
+export function offerSentence(tier: PriceTier): string {
+  return `${tier.name} is ${tier.pricePhrase}. ${tier.description}`;
+}
+
+/** Plain-English ladder for FAQ answers. Prices stay in this file. */
+export function pricingAnswer(opening: string): string {
+  return [opening, ...howItWorks.tiers.map(offerSentence), howItWorks.footnote].join(" ");
+}
+
+/** Schema.org priceRange. The public floor, in one place. */
 export function servicePriceRange(): string {
-  return offerTier("Setup").price;
+  return publicPriceFloor;
 }
 
 export const about = {

@@ -9,6 +9,7 @@ import {
 } from "@/config/ai-help";
 import { aiTimeSaver } from "@/config/ai-time-saver";
 import { contact, hero, howItWorks, site } from "@/config/site";
+import { PriceLadder } from "@/components/price-ladder";
 import { whichAiTool } from "@/config/which-ai-tool";
 import { aiHelpCrumbs, aiHelpJsonLd } from "@/lib/ai-help-jsonld";
 
@@ -89,20 +90,6 @@ function BlockList({
         <li key={item.title} className={itemClass}>
           <h3 className="font-display text-xl font-extrabold">{item.title}</h3>
           <p className="mt-2 text-lg leading-relaxed text-muted">{item.body}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function OfferList() {
-  return (
-    <ul className="mt-8 grid gap-4 lg:grid-cols-3">
-      {howItWorks.tiers.map((tier) => (
-        <li key={tier.name} className="flex flex-col rounded-3xl border border-line bg-card px-6 py-7">
-          <h3 className="font-display text-2xl font-extrabold">{tier.name}</h3>
-          <p className="mt-4 font-display text-3xl font-extrabold tracking-tight">{tier.price}</p>
-          <p className="mt-4 text-lg leading-relaxed text-muted">{tier.description}</p>
         </li>
       ))}
     </ul>
@@ -216,7 +203,7 @@ export function AiHelpTownPage({ town }: { town: AiHelpTown }) {
               {aiHelpSections.pricing}
             </h2>
             <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{town.pricingLead}</p>
-            <OfferList />
+            <PriceLadder />
             <p className="mt-8 max-w-3xl text-lg font-semibold leading-relaxed">{howItWorks.footnote}</p>
           </section>
 
@@ -239,6 +226,15 @@ export function AiHelpTownPage({ town }: { town: AiHelpTown }) {
               {aiHelpSections.nearby}
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted">{town.nearbyLead}</p>
+            {"niche" in town && town.niche ? (
+              <p className="mt-4 text-lg leading-relaxed">
+                {town.niche.before}{" "}
+                <Link href={town.niche.href} className={textLink}>
+                  {town.niche.label}
+                </Link>{" "}
+                {town.niche.after}
+              </p>
+            ) : null}
             <ul className="mt-4 space-y-2 text-lg">
               {others.map((other) => (
                 <li key={other.slug}>
@@ -330,7 +326,7 @@ export function AiHelpHubPage() {
               {aiHelpSections.pricing}
             </h2>
             <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{aiHelpHub.pricingLead}</p>
-            <OfferList />
+            <PriceLadder />
             <p className="mt-8 max-w-3xl text-lg font-semibold leading-relaxed">{howItWorks.footnote}</p>
           </section>
 

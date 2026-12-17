@@ -2,7 +2,7 @@
 
 Website for [AI Danville](https://aidanville.com). Joe Manning helps small businesses in Danville, California get real value from everyday AI tools, and teaches owners and staff to run them themselves.
 
-One page: what he helps with, three packages, a short about, and a contact form. Built with Next.js (App Router), TypeScript, and Tailwind. It deploys on Vercel with no extra config.
+What he helps with, a fixed price ladder, a short about, and a contact form, plus a gyms and studios page at `/for/gyms`. Built with Next.js (App Router), TypeScript, and Tailwind. It deploys on Vercel with no extra config.
 
 ## Develop
 
