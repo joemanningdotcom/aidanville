@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { gyms } from "@/config/gyms";
+import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import {
   about,
   contact,
@@ -104,15 +104,36 @@ export function HomePage() {
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{howItWorks.intro}</p>
           <PriceLadder />
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed">
-            Run a gym or a studio in Danville or the Tri-Valley?{" "}
-            <Link href={gyms.path} className={`rounded-md font-semibold underline underline-offset-4 ${focusRing}`}>
-              {gyms.linkLabel}
-            </Link>{" "}
-            follows up with every trial, nudges every no-show, and asks for a review after a member’s
-            third visit.
-          </p>
-          <p className="mt-4 max-w-2xl text-lg font-semibold leading-relaxed">{howItWorks.footnote}</p>
+          <div className="mt-10">
+            <h3 className="font-display text-2xl font-extrabold tracking-tight">
+              <Link
+                href={starterPacks.path}
+                className={`rounded-md underline-offset-4 hover:underline ${focusRing}`}
+              >
+                {starterPacks.headline}
+              </Link>
+            </h3>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
+              Same fixed prices, for the chores that fill a week in Danville, Alamo, San Ramon, and the
+              Tri-Valley.
+            </p>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+              {starterPackPages.map((page) => (
+                <li key={page.path} className="rounded-3xl border border-line bg-card px-5 py-5">
+                  <h4 className="font-display text-xl font-extrabold">
+                    <Link
+                      href={page.path}
+                      className={`rounded-md underline-offset-4 hover:underline ${focusRing}`}
+                    >
+                      {page.navLabel}
+                    </Link>
+                  </h4>
+                  <p className="mt-2 leading-relaxed text-muted">{page.pitch}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-8 max-w-2xl text-lg font-semibold leading-relaxed">{howItWorks.footnote}</p>
         </div>
       </section>
 

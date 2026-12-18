@@ -1,4 +1,4 @@
-import { gyms } from "@/config/gyms";
+import { townNicheLink } from "@/config/starter-packs";
 import { pricingAnswer, site } from "@/config/site";
 
 /**
@@ -165,12 +165,7 @@ export const aiHelpTowns = [
     ],
     nearbyLead:
       "Alamo and San Ramon have their own pages. I also work with owners in Dublin, Pleasanton, and Blackhawk and Diablo. Book a chat and name the town.",
-    niche: {
-      before: "Run a gym or a studio?",
-      href: gyms.path,
-      label: gyms.linkLabel,
-      after: "covers trial follow-ups, no-shows, and a review ask after the third visit.",
-    },
+    niche: townNicheLink,
     ctaBody:
       "Bring one chore from the shop. The missed call, the reminder, or the review you keep meaning to ask for.",
     relatedLead:
@@ -255,6 +250,7 @@ export const aiHelpTowns = [
     ],
     nearbyLead:
       "Danville and San Ramon have their own pages. Dublin, Pleasanton, and Blackhawk and Diablo are welcome on the same offer.",
+    niche: townNicheLink,
     ctaBody: "Bring the quote that sat in your notes, or the call you could not take on the job.",
     relatedLead:
       "One page is a rough guess of the hours in quotes, reminders, and follow-up. The other is which everyday tool I would open first for that job.",
@@ -338,6 +334,7 @@ export const aiHelpTowns = [
     ],
     nearbyLead:
       "Danville and Alamo have their own pages. If you are in Dublin, Pleasanton, or Blackhawk and Diablo, the offer is the same.",
+    niche: townNicheLink,
     ctaBody:
       "Bring one afternoon from the front desk. Who called, who missed a time, and what was still in the inbox.",
     relatedLead:

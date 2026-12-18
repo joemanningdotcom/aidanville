@@ -1,3 +1,4 @@
+import type { NichePageContent } from "@/config/niche";
 import { offerById, pricingAnswer, publicPriceFloor, site } from "@/config/site";
 
 /**
@@ -11,6 +12,7 @@ const fullSetup = offerById("full-setup");
 export const gyms = {
   path: "/for/gyms",
   url: `${site.canonicalUrl}/for/gyms`,
+  serviceType: "Gym and studio front-desk automation",
   navLabel: "Gyms & studios",
   linkLabel: "Front desk on autopilot",
   crumb: "Gyms & studios",
@@ -97,4 +99,4 @@ export const gyms = {
     "Shops, clinics, and offices have their own pages. The prices are the same. The chores are the ones that fill that kind of week.",
   ctaBody:
     "Bring one thing the desk keeps meaning to send. The trial follow-up, the no-show, or the review after the third visit.",
-} as const;
+} as const satisfies NichePageContent;

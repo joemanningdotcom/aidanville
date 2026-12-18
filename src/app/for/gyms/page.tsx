@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GymsPage } from "@/components/gyms-page";
+import { NichePage } from "@/components/niche-page";
 import { gyms } from "@/config/gyms";
 import { contentPageMetadata } from "@/lib/metadata";
 
@@ -10,5 +10,5 @@ export const metadata: Metadata = contentPageMetadata({
 });
 
 export default function Page() {
-  return <GymsPage />;
+  return <NichePage page={gyms} />;
 }

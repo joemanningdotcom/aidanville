@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { aiHelpTowns } from "@/config/ai-help";
 import { aiTimeSaver } from "@/config/ai-time-saver";
-import { gyms } from "@/config/gyms";
+import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import { footer, hero, site } from "@/config/site";
 import { whichAiTool } from "@/config/which-ai-tool";
 
@@ -10,7 +10,7 @@ const footerLink =
   "rounded-md font-semibold text-cream underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-oak";
 
 const footerLinks = [
-  { href: gyms.path, label: gyms.navLabel },
+  { href: starterPacks.path, label: starterPacks.navLabel },
   { href: whichAiTool.path, label: whichAiTool.title },
   { href: aiTimeSaver.path, label: aiTimeSaver.title },
   { href: "/#contact", label: hero.cta },
@@ -32,6 +32,20 @@ export function Footer() {
               <li key={item.href}>
                 <Link href={item.href} className={footerLink}>
                   {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-labelledby="starter-packs">
+          <p id="starter-packs" className="font-semibold">
+            {starterPacks.navLabel}
+          </p>
+          <ul className="mt-2 flex flex-col gap-2">
+            {starterPackPages.map((page) => (
+              <li key={page.path}>
+                <Link href={page.path} className={footerLink}>
+                  {page.navLabel}
                 </Link>
               </li>
             ))}

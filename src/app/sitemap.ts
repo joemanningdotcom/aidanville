@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { aiHelpHub, aiHelpTowns, aiHelpUrl } from "@/config/ai-help";
 import { aiTimeSaverUrl } from "@/config/ai-time-saver";
-import { gyms } from "@/config/gyms";
+import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import { site } from "@/config/site";
 import { whichAiToolUrl } from "@/config/which-ai-tool";
 
@@ -14,11 +14,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: gyms.url,
-      lastModified: "2026-12-17",
+      url: starterPacks.url,
+      lastModified: "2026-12-18",
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...starterPackPages.map(
+      (page): MetadataRoute.Sitemap[number] => ({
+        url: page.url,
+        lastModified: "2026-12-18",
+        changeFrequency: "monthly",
+        priority: 0.8,
+      }),
+    ),
     {
       url: whichAiToolUrl,
       lastModified: "2026-12-11",

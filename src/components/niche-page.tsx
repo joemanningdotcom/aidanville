@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { aiHelpTowns } from "@/config/ai-help";
-import { gyms } from "@/config/gyms";
+import type { NichePageContent } from "@/config/niche";
+import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import { contact, hero, howItWorks, site } from "@/config/site";
-import { gymsJsonLd } from "@/lib/gyms-jsonld";
+import { nicheJsonLd } from "@/lib/niche-jsonld";
 import { PriceLadder } from "@/components/price-ladder";
 
 const focusRing =
@@ -12,8 +13,9 @@ const textLink = `rounded-md font-semibold underline underline-offset-4 ${focusR
 
 const heading = "font-display text-3xl font-extrabold tracking-tight sm:text-4xl";
 
-export function GymsPage() {
-  const jsonLd = JSON.stringify(gymsJsonLd()).replaceAll("<", "\\u003c");
+export function NichePage({ page }: { page: NichePageContent }) {
+  const jsonLd = JSON.stringify(nicheJsonLd(page)).replaceAll("<", "\\u003c");
+  const siblings = starterPackPages.filter((item) => item.path !== page.path);
 
   return (
     <>
@@ -31,35 +33,50 @@ export function GymsPage() {
                 <span aria-hidden="true" className="text-muted">
                   /
                 </span>
-                <span aria-current="page">{gyms.crumb}</span>
+                <Link href={starterPacks.path} className={textLink}>
+                  {starterPacks.crumb}
+                </Link>
+              </li>
+              <li className="flex items-center gap-2">
+                <span aria-hidden="true" className="text-muted">
+                  /
+                </span>
+                <span aria-current="page">{page.crumb}</span>
               </li>
             </ol>
           </nav>
 
           <header className="mt-6 max-w-3xl">
             <p className="font-display text-sm font-extrabold uppercase tracking-[0.16em]">
-              {gyms.eyebrow}
+              {page.eyebrow}
             </p>
             <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
-              {gyms.headline}
+              {page.headline}
             </h1>
             <p className="mt-6 border-l-4 border-gold pl-4 text-xl font-semibold leading-snug">
-              {gyms.pitch}
+              {page.pitch}
             </p>
-            {gyms.intro.map((paragraph) => (
+            {page.intro.map((paragraph) => (
               <p key={paragraph} className="mt-4 text-lg leading-relaxed">
                 {paragraph}
               </p>
             ))}
           </header>
 
+          {page.guardrail ? (
+            <aside className="mt-10 max-w-3xl rounded-3xl border border-gold bg-card px-5 py-6 sm:px-6">
+              <h2 className="font-display text-2xl font-extrabold">{page.guardrail.title}</h2>
+              <p className="mt-3 text-lg leading-relaxed">{page.guardrail.body}</p>
+            </aside>
+          ) : null}
+
           <section aria-labelledby="automate-heading" className="mt-14 max-w-3xl">
             <h2 id="automate-heading" className={heading}>
-              {gyms.automateTitle}
+              {page.automateTitle}
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">{gyms.automateLead}</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted">{page.automateLead}</p>
             <ol className="mt-8 space-y-4">
-              {gyms.automations.map((item, index) => (
+              {page.automations.map((item, index) => (
                 <li key={item.title} className="rounded-3xl border border-line bg-card px-5 py-6 sm:px-6">
                   <h3 className="font-display text-xl font-extrabold">
                     <span aria-hidden="true">{index + 1}. </span>
@@ -69,19 +86,21 @@ export function GymsPage() {
                 </li>
               ))}
             </ol>
-            <div className="mt-4 rounded-3xl border border-line bg-canvas-deep px-5 py-6 sm:px-6">
-              <h3 className="font-display text-xl font-extrabold">{gyms.botTitle}</h3>
-              <p className="mt-2 text-lg leading-relaxed text-muted">{gyms.botBody}</p>
-            </div>
+            {page.botTitle && page.botBody ? (
+              <div className="mt-4 rounded-3xl border border-line bg-canvas-deep px-5 py-6 sm:px-6">
+                <h3 className="font-display text-xl font-extrabold">{page.botTitle}</h3>
+                <p className="mt-2 text-lg leading-relaxed text-muted">{page.botBody}</p>
+              </div>
+            ) : null}
           </section>
 
           <section aria-labelledby="tools-heading" className="mt-16 max-w-3xl">
             <h2 id="tools-heading" className={heading}>
-              {gyms.toolsTitle}
+              {page.toolsTitle}
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">{gyms.toolsLead}</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted">{page.toolsLead}</p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {gyms.tools.map((tool) => (
+              {page.tools.map((tool) => (
                 <li
                   key={tool}
                   className="rounded-3xl border border-line bg-card px-5 py-4 text-lg font-semibold"
@@ -94,20 +113,35 @@ export function GymsPage() {
 
           <section aria-labelledby="value-heading" className="mt-16 max-w-3xl">
             <h2 id="value-heading" className={heading}>
-              {gyms.valueTitle}
+              {page.valueTitle}
             </h2>
-            {gyms.value.map((paragraph) => (
+            {page.value.map((paragraph) => (
               <p key={paragraph} className="mt-4 text-lg leading-relaxed">
                 {paragraph}
               </p>
             ))}
           </section>
 
+          {page.exampleMath ? (
+            <section aria-labelledby="example-math-heading" className="mt-16 max-w-3xl">
+              <h2 id="example-math-heading" className={heading}>
+                {page.exampleMath.title}
+              </h2>
+              <p className="mt-4 text-lg font-semibold leading-relaxed">
+                Example math, not your numbers and not a promise.
+              </p>
+              <p className="mt-4 font-display text-2xl font-extrabold leading-snug tracking-tight">
+                {page.exampleMath.formula}
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-muted">{page.exampleMath.body}</p>
+            </section>
+          ) : null}
+
           <section aria-labelledby="pricing-heading" className="mt-16">
             <h2 id="pricing-heading" className={heading}>
-              {gyms.pricingTitle}
+              {page.pricingTitle}
             </h2>
-            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{gyms.pricingLead}</p>
+            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{page.pricingLead}</p>
             <PriceLadder />
             <p className="mt-8 max-w-3xl text-lg font-semibold leading-relaxed">
               {howItWorks.footnote}
@@ -119,7 +153,7 @@ export function GymsPage() {
               Common questions
             </h2>
             <ul className="mt-8 space-y-8">
-              {gyms.faqs.map((item) => (
+              {page.faqs.map((item) => (
                 <li key={item.question}>
                   <h3 className="font-display text-xl font-extrabold">{item.question}</h3>
                   <p className="mt-2 text-lg leading-relaxed text-muted">{item.answer}</p>
@@ -128,11 +162,32 @@ export function GymsPage() {
             </ul>
           </section>
 
+          <section aria-labelledby="packs-heading" className="mt-16 max-w-3xl">
+            <h2 id="packs-heading" className={heading}>
+              {starterPacks.crossTitle}
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">{starterPacks.crossLead}</p>
+            <ul className="mt-4 space-y-2 text-lg">
+              <li>
+                <Link href={starterPacks.path} className={textLink}>
+                  {starterPacks.crossHubLabel}
+                </Link>
+              </li>
+              {siblings.map((item) => (
+                <li key={item.path}>
+                  <Link href={item.path} className={textLink}>
+                    {item.navLabel}: {item.headline}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           <section aria-labelledby="nearby-heading" className="mt-16 max-w-3xl">
             <h2 id="nearby-heading" className={heading}>
-              {gyms.nearbyTitle}
+              {page.nearbyTitle}
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">{gyms.nearbyLead}</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted">{page.nearbyLead}</p>
             <ul className="mt-4 space-y-2 text-lg">
               {aiHelpTowns.map((town) => (
                 <li key={town.slug}>
@@ -151,7 +206,7 @@ export function GymsPage() {
             <h2 id="book-heading" className={heading}>
               {contact.title}
             </h2>
-            <p className="mt-4 text-lg leading-relaxed">{gyms.ctaBody}</p>
+            <p className="mt-4 text-lg leading-relaxed">{page.ctaBody}</p>
             <p className="mt-4 text-lg leading-relaxed text-muted">{contact.intro}</p>
             <p className="mt-6">
               <Link href="/#contact" className={`btn-solid text-lg ${focusRing}`}>
