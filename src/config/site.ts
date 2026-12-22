@@ -272,6 +272,18 @@ export const contact = {
   successBody: "I’ll write back shortly.",
   privacy: "I read these myself. I won’t add you to a mailing list.",
   fallbackError: "I couldn’t send that just now. Please email me instead.",
+  unsentTitle: "This note hasn’t been sent yet.",
+  unsentBody:
+    "I didn’t get it. Nothing was delivered. One tap opens it in your email app, already filled in, and you hit send. Or copy the note and paste it into an email to me.",
+  unsentOpen: "Open it in my email app",
+  unsentCopy: "Copy my note",
+  unsentCopied: "Copied.",
+  unsentCopyFailed:
+    "Copying didn’t work on this browser. Select the note below and copy it.",
+  unsentShortened:
+    "The email-app link is shorter than your note, because some phones cut off a long message. Copy my note to get every word.",
+  unsentAddressLead: "Or write to me at",
+  unsentNoteLabel: "Your note, ready to copy",
   fields: {
     name: {
       label: "Name",

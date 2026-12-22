@@ -1,10 +1,15 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { contact, site } from "@/config/site";
+import { buildContactMailto } from "@/lib/contact-note";
 import { HONEYPOT_FIELD } from "@/lib/honeypot";
 
 type FieldName = "name" | "business" | "email" | "message";
+
+type Fields = Record<FieldName, string>;
+
+const emptyFields: Fields = { name: "", business: "", email: "", message: "" };
 
 const focusRing =
   "outline-none focus-visible:border-focus focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
@@ -13,18 +18,51 @@ const fieldClass = `min-h-12 w-full rounded-2xl border border-line bg-card px-4 
 
 export function ContactForm() {
   const baseId = useId();
+  const alertRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [formError, setFormError] = useState("");
+  const [fields, setFields] = useState<Fields>(emptyFields);
+  const [unsent, setUnsent] = useState(false);
+  const [unsentKey, setUnsentKey] = useState(0);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+
+  const note = buildContactMailto(site.email, fields);
+
+  useEffect(() => {
+    if (unsentKey === 0) return;
+    alertRef.current?.focus();
+  }, [unsentKey]);
+
+  function updateField(name: FieldName, value: string) {
+    setFields((current) => ({ ...current, [name]: value }));
+    setCopyState("idle");
+  }
+
+  function showUnsent() {
+    setStatus("error");
+    setErrors({});
+    setFormError("");
+    setUnsent(true);
+    setCopyState("idle");
+    setUnsentKey((key) => key + 1);
+  }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
     setStatus("submitting");
     setErrors({});
     setFormError("");
 
-    const body = Object.fromEntries(new FormData(form).entries());
+    const body = {
+      name: fields.name,
+      business: fields.business,
+      email: fields.email,
+      message: fields.message,
+      [HONEYPOT_FIELD]:
+        (event.currentTarget.elements.namedItem(HONEYPOT_FIELD) as HTMLInputElement | null)?.value ??
+        "",
+    };
 
     try {
       const response = await fetch("/api/contact", {
@@ -36,22 +74,39 @@ export function ContactForm() {
         body: JSON.stringify(body),
       });
       const data = (await response.json().catch(() => ({}))) as {
+        code?: string;
         message?: string;
         errors?: Partial<Record<FieldName, string>>;
       };
 
+      if (response.status === 502 || response.status === 503 || data.code === "email_unavailable") {
+        showUnsent();
+        return;
+      }
+
       if (!response.ok) {
+        setUnsent(false);
         setStatus("error");
         setErrors(data.errors ?? {});
         setFormError(data.message || contact.fallbackError);
         return;
       }
 
-      form.reset();
+      setFields(emptyFields);
+      setUnsent(false);
       setStatus("success");
     } catch {
-      setStatus("error");
-      setFormError(`${contact.fallbackError} ${site.email}`);
+      showUnsent();
+    }
+  }
+
+  async function copyNote() {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("clipboard unavailable");
+      await navigator.clipboard.writeText(note.text);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
     }
   }
 
@@ -93,6 +148,47 @@ export function ContactForm() {
         </label>
       </div>
 
+      {unsent ? (
+        <div
+          ref={alertRef}
+          role="alert"
+          tabIndex={-1}
+          className="rounded-3xl border border-line bg-card px-5 py-5 outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+        >
+          <h3 className="font-display text-2xl font-extrabold">{contact.unsentTitle}</h3>
+          <p className="mt-3 text-lg leading-relaxed">{contact.unsentBody}</p>
+          <p className="mt-5">
+            <a href={note.href} className={`btn-solid ${focusRing}`}>
+              {contact.unsentOpen}
+            </a>
+          </p>
+          {note.shortened ? (
+            <p className="mt-3 text-sm leading-relaxed text-muted">{contact.unsentShortened}</p>
+          ) : null}
+          <p className="mt-4">
+            <button
+              type="button"
+              onClick={copyNote}
+              className={`rounded-md font-semibold underline underline-offset-4 ${focusRing}`}
+            >
+              {contact.unsentCopy}
+            </button>
+          </p>
+          <p className="mt-2 text-sm font-semibold" aria-live="polite">
+            {copyState === "copied" ? contact.unsentCopied : null}
+            {copyState === "failed" ? contact.unsentCopyFailed : null}
+          </p>
+          <p className="mt-3 text-lg">
+            {contact.unsentAddressLead}{" "}
+            <span className="select-all font-semibold">{site.email}</span>
+          </p>
+          <p className="mt-4 text-sm font-semibold">{contact.unsentNoteLabel}</p>
+          <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-2xl border border-line bg-canvas px-4 py-3 text-sm leading-relaxed">
+            {note.text}
+          </pre>
+        </div>
+      ) : null}
+
       {formError ? (
         <p role="alert" className="rounded-2xl border border-brick/30 bg-card px-4 py-3 text-brick">
           {formError}
@@ -107,6 +203,8 @@ export function ContactForm() {
         autoComplete={contact.fields.name.autoComplete}
         error={errors.name}
         maxLength={80}
+        value={fields.name}
+        onChange={(value) => updateField("name", value)}
       />
       <Field
         id={`${baseId}-business`}
@@ -116,6 +214,8 @@ export function ContactForm() {
         autoComplete={contact.fields.business.autoComplete}
         error={errors.business}
         maxLength={120}
+        value={fields.business}
+        onChange={(value) => updateField("business", value)}
       />
       <Field
         id={`${baseId}-email`}
@@ -127,6 +227,8 @@ export function ContactForm() {
         error={errors.email}
         maxLength={120}
         inputMode="email"
+        value={fields.email}
+        onChange={(value) => updateField("email", value)}
       />
       <div>
         <label htmlFor={`${baseId}-message`} className="font-semibold">
@@ -140,6 +242,8 @@ export function ContactForm() {
           maxLength={2000}
           placeholder={contact.fields.message.placeholder}
           autoComplete={contact.fields.message.autoComplete}
+          value={fields.message}
+          onChange={(event) => updateField("message", event.target.value)}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? `${baseId}-message-error` : undefined}
           className={`mt-2 ${fieldClass} ${errors.message ? "border-brick" : ""}`}
@@ -176,6 +280,8 @@ function Field({
   maxLength,
   type = "text",
   inputMode,
+  value,
+  onChange,
 }: {
   id: string;
   name: FieldName;
@@ -186,6 +292,8 @@ function Field({
   maxLength: number;
   type?: string;
   inputMode?: "email" | "text";
+  value: string;
+  onChange: (value: string) => void;
 }) {
   const errorId = `${id}-error`;
   return (
@@ -202,6 +310,8 @@ function Field({
         placeholder={placeholder}
         autoComplete={autoComplete}
         inputMode={inputMode}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={`mt-2 ${fieldClass} ${error ? "border-brick" : ""}`}

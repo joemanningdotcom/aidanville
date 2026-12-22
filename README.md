@@ -28,8 +28,9 @@ The public address is `https://aidanville.com` (`src/config/site.ts`). That host
 
 The form posts to `POST /api/contact`. It checks the name, business, email, and message, and it ignores submissions that fill the hidden honeypot.
 
-- If `RESEND_API_KEY` and `CONTACT_TO_EMAIL` are **both** set, the note is emailed through the [Resend REST API](https://resend.com/docs/api-reference/emails/send-email) (`POST https://api.resend.com/emails`).
-- If either one is missing, the note is written to the server log (Vercel → Project → Logs) and the visitor still sees success.
+- If `RESEND_API_KEY` and `CONTACT_TO_EMAIL` are **both** set, the note is emailed through the [Resend REST API](https://resend.com/docs/api-reference/emails/send-email) (`POST https://api.resend.com/emails`). A successful send still redirects a plain form post to `/thanks`.
+- If either one is missing, the API returns 503 with `code: "email_unavailable"`. If Resend fails, it returns 502 with the same code. The visitor is not told the note was sent. The form keeps what they typed and offers a prefilled email, plus a copy of the note. A plain form post gets the same message on the HTML error page.
+- Logs record a short event such as `email_unavailable` or `email_sent`. They do not include the visitor’s name, email, or message.
 
 Optional `CONTACT_FROM_EMAIL` is the From address. It must be a sender you have verified in Resend. When it is unset, the from address is `AI Danville <hello@aidanville.com>`.
 

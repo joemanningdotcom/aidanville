@@ -110,12 +110,13 @@ function oneLine(value: string): string {
 }
 
 export type DeliveryResult =
-  | { ok: true; method: "log" | "email" }
-  | { ok: false; method: "email" };
+  | { ok: true; method: "email" }
+  | { ok: false; code: "email_unavailable"; reason: "not_configured" | "send_failed" };
 
 /**
  * Emails the note when both RESEND_API_KEY and CONTACT_TO_EMAIL are set.
- * Otherwise logs it for the Vercel runtime logs and still counts as success.
+ * Missing config or a failed send is a failure. The visitor is asked to
+ * send the note themselves. Logs never include the note.
  */
 export async function deliverContact(value: ContactValue): Promise<DeliveryResult> {
   const text = contactText(value);
@@ -123,8 +124,8 @@ export async function deliverContact(value: ContactValue): Promise<DeliveryResul
   const to = envValue("CONTACT_TO_EMAIL");
 
   if (!apiKey || !to) {
-    console.info(`[contact] submission (email not configured)\n${text}`);
-    return { ok: true, method: "log" };
+    console.error("[contact] email_unavailable not_configured");
+    return { ok: false, code: "email_unavailable", reason: "not_configured" };
   }
 
   const from = envValue("CONTACT_FROM_EMAIL") ?? `AI Danville <${site.email}>`;
@@ -147,18 +148,14 @@ export async function deliverContact(value: ContactValue): Promise<DeliveryResul
     });
 
     if (!response.ok) {
-      const detail = (await response.text()).slice(0, 500);
-      console.error(`[contact] Resend error ${response.status}: ${detail}`);
-      console.info(`[contact] submission (email failed)\n${text}`);
-      return { ok: false, method: "email" };
+      console.error("[contact] email_unavailable send_failed");
+      return { ok: false, code: "email_unavailable", reason: "send_failed" };
     }
 
-    console.info(`[contact] emailed submission from ${value.email}`);
+    console.info("[contact] email_sent");
     return { ok: true, method: "email" };
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "unknown error";
-    console.error(`[contact] Resend request failed: ${message}`);
-    console.info(`[contact] submission (email failed)\n${text}`);
-    return { ok: false, method: "email" };
+  } catch {
+    console.error("[contact] email_unavailable send_failed");
+    return { ok: false, code: "email_unavailable", reason: "send_failed" };
   }
 }
