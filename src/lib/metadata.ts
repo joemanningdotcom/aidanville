@@ -9,7 +9,7 @@ export function getMetadataBase(): URL {
 export function localBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": ["LocalBusiness", "ProfessionalService"],
     name: site.name,
     description: site.description,
     url: site.canonicalUrl,
@@ -25,6 +25,43 @@ export function localBusinessJsonLd() {
       addressRegion: "CA",
       addressCountry: "US",
     },
+    knowsAbout: ["Local tech consulting", "Local AI consulting"],
+    makesOffer: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Tech consulting",
+          url: `${site.canonicalUrl}/tech`,
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "AI consulting",
+          url: `${site.canonicalUrl}/ai`,
+        },
+      },
+    ],
+  };
+}
+
+export function homeFaqJsonLd(
+  faqs: readonly { question: string; answer: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    url: site.canonicalUrl,
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }
 

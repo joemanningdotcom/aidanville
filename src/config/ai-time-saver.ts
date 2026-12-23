@@ -41,7 +41,7 @@ export const aiTimeSaver = {
     "This calculator runs in your browser. With JavaScript off, the sliders will not update. You can still book a free chat below.",
   cta: {
     title: "Want those hours back for real?",
-    body: "Bring the chores that fill your week. I’ll set them up in ChatGPT, Claude, Gemini, or Copilot, for a fixed price, and teach you to fish so you and your staff run it yourselves. Get your AI freedom.",
+    body: "Bring the chores that fill your week. I’ll set them up in ChatGPT, Claude, Gemini, or Copilot, for a fixed price, and teach you to fish so you and your staff run it yourselves. That is the AI side of local consulting in Danville and the Tri-Valley.",
     button: "Book a free 20-min chat",
     href: "/#contact",
     note: "Twenty minutes, and no pitch.",

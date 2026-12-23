@@ -3,8 +3,10 @@ import Link from "next/link";
 import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import {
   about,
+  consulting,
   contact,
   hero,
+  homeFaqs,
   howItWorks,
   site,
   whatIHelpWith,
@@ -76,7 +78,34 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id={whatIHelpWith.id} className="scroll-mt-24 px-5 py-16 sm:px-8 md:py-24">
+      <section id={consulting.id} className="scroll-mt-24 px-5 py-16 sm:px-8 md:py-24">
+        <div className="mx-auto w-full max-w-6xl">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+            {consulting.title}
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{consulting.intro}</p>
+          <ul className="mt-10 grid gap-4 md:grid-cols-2">
+            {consulting.items.map((item) => (
+              <li key={item.href} className="rounded-3xl border border-line bg-card px-5 py-6 sm:px-6">
+                <p className="font-display text-sm font-extrabold uppercase tracking-[0.16em]">
+                  {item.kicker}
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-extrabold">
+                  <Link
+                    href={item.href}
+                    className={`rounded-md underline-offset-4 hover:underline ${focusRing}`}
+                  >
+                    {item.title}
+                  </Link>
+                </h3>
+                <p className="mt-3 leading-relaxed text-muted">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id={whatIHelpWith.id} className="scroll-mt-24 bg-canvas-deep px-5 py-16 sm:px-8 md:py-24">
         <div className="mx-auto w-full max-w-6xl">
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             {whatIHelpWith.title}
@@ -97,7 +126,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id={howItWorks.id} className="scroll-mt-24 bg-canvas-deep px-5 py-16 sm:px-8 md:py-24">
+      <section id={howItWorks.id} className="scroll-mt-24 px-5 py-16 sm:px-8 md:py-24">
         <div className="mx-auto w-full max-w-6xl">
           <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
             {howItWorks.title}
@@ -134,6 +163,37 @@ export function HomePage() {
             </ul>
           </div>
           <p className="mt-8 max-w-2xl text-lg font-semibold leading-relaxed">{howItWorks.footnote}</p>
+        </div>
+      </section>
+
+      <section id="questions" className="scroll-mt-24 bg-canvas-deep px-5 py-16 sm:px-8 md:py-24">
+        <div className="mx-auto w-full max-w-6xl">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Questions people ask
+          </h2>
+          <ul className="mt-8 max-w-3xl space-y-8">
+            {homeFaqs.map((item) => (
+              <li key={item.question}>
+                <h3 className="font-display text-xl font-extrabold">{item.question}</h3>
+                <p className="mt-2 text-lg leading-relaxed text-muted">{item.answer}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 max-w-3xl text-lg leading-relaxed">
+            Local pages for{" "}
+            <Link href="/ai-help/danville" className={`font-semibold underline underline-offset-4 ${focusRing}`}>
+              Danville
+            </Link>
+            ,{" "}
+            <Link href="/ai-help/alamo" className={`font-semibold underline underline-offset-4 ${focusRing}`}>
+              Alamo
+            </Link>
+            , and{" "}
+            <Link href="/ai-help/san-ramon" className={`font-semibold underline underline-offset-4 ${focusRing}`}>
+              San Ramon
+            </Link>
+            . Gyms and studios are the lead niche, with starter packs for salons, dentists, realtors, and restaurants.
+          </p>
         </div>
       </section>
 

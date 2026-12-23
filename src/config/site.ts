@@ -11,9 +11,9 @@ export const site = {
   /** Canonical domain. The first deploy will be a Vercel URL; this stays the public address. */
   domain: "aidanville.com",
   canonicalUrl: "https://aidanville.com",
-  tagline: "Get your AI freedom",
+  tagline: "Local tech and AI consulting",
   description:
-    "Get your AI freedom. Joe Manning helps small businesses in Danville, CA get real value from everyday AI tools, and teaches owners and staff to run them themselves.",
+    "Local tech and AI consulting for small businesses in Danville, Alamo, San Ramon, and the Tri-Valley. Joe Manning helps with the computers, accounts, and everyday AI tools that eat the week, and teaches owners and staff to run them.",
   copyrightYear: 2026,
   areaServed: ["Danville", "Alamo", "San Ramon", "Tri-Valley"] as const,
   // TODO(Joe): replace with the real inbox
@@ -21,20 +21,42 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/#what-i-help-with", label: "What I help with" },
+  { href: "/tech", label: "Tech" },
+  { href: "/ai", label: "AI" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#about", label: "About" },
-  { href: "/tools/ai-time-saver", label: "Time saver" },
   { href: "/#contact", label: "Contact" },
 ] as const;
 
 export const hero = {
-  eyebrow: "Danville, California",
-  headline: "Get your AI freedom.",
-  subline: "I don’t just set it up. I teach you to fish, so you run it yourself.",
+  eyebrow: "Danville, Alamo, San Ramon & the Tri-Valley",
+  headline: "Local consulting for tech and AI.",
+  subline:
+    "I help shops, clinics, studios, and offices around here with the computers, accounts, and everyday AI tools that fill the week. I set it up, and I teach you to run it yourself.",
   cta: "Book a free 20-min chat",
   navCta: "Book a chat",
 };
+
+export const consulting = {
+  id: "consulting",
+  title: "Two kinds of local help",
+  intro:
+    "Tech when the computers, accounts, or tools are in the way. AI when a repeating chore can be set up and handed back to you. Same towns. Same plain English.",
+  items: [
+    {
+      href: "/tech",
+      kicker: "Tech consulting",
+      title: "Tech consulting for local businesses",
+      body: "Email, accounts, Wi-Fi, printers, files, and the software you already pay for. I sort out what is stuck and show you how it works.",
+    },
+    {
+      href: "/ai",
+      kicker: "AI consulting",
+      title: "AI consulting for local businesses",
+      body: "ChatGPT, Claude, Gemini, Copilot, and the rest, set up for the chores that fill your week. You and your staff learn to run them.",
+    },
+  ],
+} as const;
 
 export const helpIconNames = [
   "intro",
@@ -50,8 +72,8 @@ export type HelpIconName = (typeof helpIconNames)[number];
 
 export const whatIHelpWith = {
   id: "what-i-help-with",
-  title: "What I help with",
-  intro: "Everyday AI tools, set up right and taught hands-on, until you don’t need me.",
+  title: "What I help with on the AI side",
+  intro: "Everyday AI tools, set up right and taught hands-on, until you don’t need me. Tech consulting is the other half, when the computers and accounts are the problem.",
   items: [
     {
       icon: "intro",
@@ -236,12 +258,41 @@ export function servicePriceRange(): string {
   return publicPriceFloor;
 }
 
+export const homeFaqs = [
+  {
+    question: "What does AI Danville do?",
+    answer:
+      "AI Danville is local consulting for tech and AI. I help small businesses in Danville, Alamo, San Ramon, and the Tri-Valley with computers, accounts, and everyday AI tools, then teach the owner and staff to run them.",
+  },
+  {
+    question: "Where do you work?",
+    answer:
+      "I live in Danville. I work with businesses in Danville, Alamo, San Ramon, and the rest of the Tri-Valley, including Dublin, Pleasanton, and Blackhawk and Diablo. Say the town when you write.",
+  },
+  {
+    question: "Do you only help with AI?",
+    answer:
+      "No. Tech consulting covers the computers, email, accounts, and tools a shop already depends on. AI consulting covers setting up everyday AI tools and teaching people to use them. Some weeks need one. Some need both.",
+  },
+  {
+    question: "Do you charge by the hour?",
+    answer: pricingAnswer(
+      "The published setup prices are fixed, and they are not hourly. Tech work that is not on that list gets a fixed price before anything starts.",
+    ),
+  },
+  {
+    question: "Do I need to be good with computers?",
+    answer:
+      "If you can send an email, you can learn this. I stay until you can do a normal week without me in the room, and I say it in plain English.",
+  },
+] as const;
+
 export const about = {
   id: "about",
   title: "About",
   paragraphs: [
     "I’m Joe Manning, a Danville dad who helps his neighbors.",
-    "If you run a shop, a clinic, a studio, or an office around town, I’ll set up everyday AI tools — ChatGPT, Claude, Gemini, Copilot, AI image generators, and the rest — and teach you and your staff to run them yourselves. I teach you to fish, in plain English, for a flat price.",
+    "If you run a shop, a clinic, a studio, or an office in Danville, Alamo, San Ramon, or the Tri-Valley, I do local consulting for tech and AI. That can be the email that will not send, the accounts nobody can find, or everyday AI tools — ChatGPT, Claude, Gemini, Copilot, AI image generators, and the rest — set up and taught so you and your staff run them yourselves. I teach you to fish, in plain English.",
   ],
   photo: {
     src: "/brand/joe.jpg",
@@ -264,7 +315,7 @@ export const contact = {
   id: "contact",
   title: "Book a free 20-min chat",
   intro:
-    "Tell me about the business and what’s eating your time. I’ll reply by email. Twenty minutes, and no pitch.",
+    "Tell me about the business, the town, and whether it is the tech, the AI, or both. I’ll reply by email. Twenty minutes, and no pitch.",
   mailtoLead: "Or email",
   submit: "Send",
   sending: "Sending…",
@@ -302,7 +353,7 @@ export const contact = {
     },
     message: {
       label: "What’s eating your time?",
-      placeholder: "The chores that fill your week",
+      placeholder: "The tech problem, the chore, or both",
       autoComplete: "off",
     },
   },

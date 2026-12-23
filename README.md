@@ -1,8 +1,10 @@
 # AI Danville
 
-Website for [AI Danville](https://aidanville.com). Joe Manning helps small businesses in Danville, California get real value from everyday AI tools, and teaches owners and staff to run them themselves.
+Website for [AI Danville](https://aidanville.com). Joe Manning does local consulting for tech and AI with small businesses in Danville, Alamo, San Ramon, and the Tri-Valley, and teaches owners and staff to run the tools themselves.
 
-What he helps with, a fixed price ladder, a short about, and a contact form, plus a gyms and studios page at `/for/gyms`. Built with Next.js (App Router), TypeScript, and Tailwind. It deploys on Vercel with no extra config.
+Tech consulting is at `/tech`. AI consulting is at `/ai`. The site also has the fixed price ladder, local AI help pages, starter packs led by gyms and studios, a short about, and a contact form. Built with Next.js (App Router), TypeScript, and Tailwind. It deploys on Vercel with no extra config.
+
+Search and answer engines can read `/sitemap.xml`, `/robots.txt`, and `/llms.txt`.
 
 ## Develop
 
@@ -46,7 +48,7 @@ There is also a plain mailto link in the contact section, using the address in t
 
 ## Copy, prices, and placeholders
 
-Visitor-facing words, prices, the photo, Ivan’s testimonial, and the public email all live in [`src/config/site.ts`](src/config/site.ts). Search that file for `TODO(Joe)` before launch.
+Visitor-facing words, prices, the photo, Ivan’s testimonial, and the public email live in [`src/config/site.ts`](src/config/site.ts). Tech and AI consulting pages live in [`src/config/consulting.ts`](src/config/consulting.ts). Search those files for `TODO(Joe)` before launch.
 
 ## Brand
 

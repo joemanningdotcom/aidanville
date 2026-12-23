@@ -61,12 +61,12 @@ export function aiHelpUrl(path: string): string {
 
 export const aiHelpHub = {
   path: "/ai-help",
-  title: "AI help for small businesses in the Tri-Valley",
+  title: "AI consulting for small businesses in the Tri-Valley",
   description:
-    "AI help for small businesses in Danville, Alamo, San Ramon, and the Tri-Valley. Fixed-price setup for the chores that fill the week. Not hourly.",
+    "Local AI consulting for small businesses in Danville, Alamo, San Ramon, and the Tri-Valley. Fixed-price setup for the chores that fill the week. Not hourly.",
   eyebrow: "Danville, Alamo, San Ramon, and nearby",
   intro: [
-    "If you run a small business in Danville, Alamo, or San Ramon, I can set up everyday AI tools for the chores that fill the week and teach you to run them yourself.",
+    "If you run a small business in Danville, Alamo, or San Ramon, I do local AI consulting: everyday AI tools for the chores that fill the week, set up and taught so you can run them yourself. Tech consulting is the other half, when the computers and accounts are the problem.",
     "The price is fixed before any work starts. It is not an hourly bill. If you are in Dublin, Pleasanton, or Blackhawk and Diablo, you are in the area too. Tell me the town when you write.",
   ],
   townsLead: "Each page is written for the businesses that actually operate there.",

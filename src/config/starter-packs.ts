@@ -24,7 +24,7 @@ export const starterPacks = {
   intro: [
     "A gym desk, a salon chair, a dental front office, a realtor’s phone, and a restaurant inbox do not have the same week. The prices are the same. The chores are not.",
     "Each pack is the follow-up I set up most often for that kind of business, with the tools you already use. I teach you and your staff to run it yourselves. You still approve anything that goes out under your name.",
-    "Get your AI freedom. I teach you to fish, so you run it yourself.",
+    "This is the AI side of local consulting for businesses in Danville, Alamo, San Ramon, and the Tri-Valley. I teach you to fish, so you run it yourself. Tech consulting is there when the computers and accounts are the problem.",
   ],
   packsTitle: "Pick the week you actually have",
   packsLead: "Open the pack for your business. The three jobs are on that page, in plain English.",

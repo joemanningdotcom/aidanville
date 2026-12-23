@@ -183,6 +183,27 @@ export function NichePage({ page }: { page: NichePageContent }) {
             </ul>
           </section>
 
+          <section aria-labelledby="consulting-heading" className="mt-16 max-w-3xl">
+            <h2 id="consulting-heading" className={heading}>
+              Local tech and AI consulting
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              This starter pack is the AI side of the work, for this kind of business in Danville and the Tri-Valley. If the computers, accounts, or tools are the problem, that is tech consulting.
+            </p>
+            <ul className="mt-4 space-y-2 text-lg">
+              <li>
+                <Link href="/ai" className={textLink}>
+                  AI consulting for local businesses
+                </Link>
+              </li>
+              <li>
+                <Link href="/tech" className={textLink}>
+                  Tech consulting for local businesses
+                </Link>
+              </li>
+            </ul>
+          </section>
+
           <section aria-labelledby="nearby-heading" className="mt-16 max-w-3xl">
             <h2 id="nearby-heading" className={heading}>
               {page.nearbyTitle}

@@ -114,6 +114,16 @@ function RelatedLinks({ lead }: { lead: string }) {
             {whichAiTool.title}
           </Link>
         </li>
+        <li>
+          <Link href="/ai" className={textLink}>
+            AI consulting for local businesses
+          </Link>
+        </li>
+        <li>
+          <Link href="/tech" className={textLink}>
+            Tech consulting for local businesses
+          </Link>
+        </li>
       </ul>
     </section>
   );

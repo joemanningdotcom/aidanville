@@ -10,6 +10,9 @@ const footerLink =
   "rounded-md font-semibold text-cream underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-cream focus-visible:ring-offset-2 focus-visible:ring-offset-oak";
 
 const footerLinks = [
+  { href: "/tech", label: "Tech consulting" },
+  { href: "/ai", label: "AI consulting" },
+  { href: "/ai-help", label: "AI help in the Tri-Valley" },
   { href: starterPacks.path, label: starterPacks.navLabel },
   { href: whichAiTool.path, label: whichAiTool.title },
   { href: aiTimeSaver.path, label: aiTimeSaver.title },

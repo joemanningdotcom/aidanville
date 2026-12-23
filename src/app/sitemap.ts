@@ -1,54 +1,65 @@
 import type { MetadataRoute } from "next";
 import { aiHelpHub, aiHelpTowns, aiHelpUrl } from "@/config/ai-help";
 import { aiTimeSaverUrl } from "@/config/ai-time-saver";
+import { consultingPages } from "@/config/consulting";
 import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import { site } from "@/config/site";
 import { whichAiToolUrl } from "@/config/which-ai-tool";
+
+const updated = "2026-12-23";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: site.canonicalUrl,
-      lastModified: "2026-12-17",
+      lastModified: updated,
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...consultingPages.map(
+      (page): MetadataRoute.Sitemap[number] => ({
+        url: page.url,
+        lastModified: updated,
+        changeFrequency: "monthly",
+        priority: 0.9,
+      }),
+    ),
     {
       url: starterPacks.url,
-      lastModified: "2026-12-18",
+      lastModified: updated,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     ...starterPackPages.map(
       (page): MetadataRoute.Sitemap[number] => ({
         url: page.url,
-        lastModified: "2026-12-18",
+        lastModified: updated,
         changeFrequency: "monthly",
         priority: 0.8,
       }),
     ),
     {
       url: whichAiToolUrl,
-      lastModified: "2026-12-11",
+      lastModified: updated,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: aiTimeSaverUrl,
-      lastModified: "2026-12-11",
+      lastModified: updated,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: aiHelpUrl(aiHelpHub.path),
-      lastModified: "2026-12-17",
+      lastModified: updated,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     ...aiHelpTowns.map(
       (town): MetadataRoute.Sitemap[number] => ({
         url: aiHelpUrl(town.path),
-        lastModified: "2026-12-17",
+        lastModified: updated,
         changeFrequency: "monthly",
         priority: 0.8,
       }),

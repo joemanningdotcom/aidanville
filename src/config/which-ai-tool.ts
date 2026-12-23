@@ -15,7 +15,7 @@ export const whichAiTool = {
   second:
     "This page compares the everyday ones I set up with neighbors: ChatGPT, Claude, Gemini, Copilot, and AI image generators. Same jobs. Plain English. No scores.",
   positioning:
-    "Get your AI freedom. I teach you to fish, so you run it yourself. Pick the job that eats your week. The tool comes second.",
+    "This guide is part of local AI consulting for Danville and the Tri-Valley. I teach you to fish, so you run it yourself. Pick the job that eats your week. The tool comes second.",
   tableTitle: "Compare them by the job",
   tableIntro:
     "A filled-in cell is where I would start for that job. “Not this job” means don’t force it. None of these notes are a prize. The right tool is the one you will still open on a Tuesday.",

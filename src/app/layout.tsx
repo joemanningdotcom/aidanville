@@ -23,7 +23,7 @@ const sourceSans = Source_Sans_3({
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    default: `${site.name} — Local tech and AI consulting in Danville`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     url: site.canonicalUrl,
     siteName: site.name,
-    title: `${site.name} — ${site.tagline}`,
+    title: `${site.name} — Local tech and AI consulting in Danville`,
     description: site.description,
     locale: "en_US",
     images: [
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.tagline}`,
+    title: `${site.name} — Local tech and AI consulting in Danville`,
     description: site.description,
     images: ["/twitter-image"],
   },
