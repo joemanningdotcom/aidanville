@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito, Source_Sans_3 } from "next/font/google";
+import { ChatHeader } from "@/components/chat-header";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { SiteChrome } from "@/components/site-chrome";
 import { site } from "@/config/site";
 import { getMetadataBase } from "@/lib/metadata";
 import "./globals.css";
@@ -81,11 +83,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header />
-        <main id="main" className="flex-1">
+        <SiteChrome header={<Header />} footer={<Footer />} chatHeader={<ChatHeader />}>
           {children}
-        </main>
-        <Footer />
+        </SiteChrome>
       </body>
     </html>
   );

@@ -6,6 +6,8 @@ Tech consulting is at `/tech`. AI consulting is at `/ai`. The site also has the 
 
 Search and answer engines can read `/sitemap.xml`, `/robots.txt`, and `/llms.txt`.
 
+The QR chat page is `/chat`. It answers from the site copy until `XAI_API_KEY` or `OPENAI_API_KEY` is set. `XAI_API_KEY` is used first. Optional model overrides are `XAI_CHAT_MODEL` and `OPENAI_CHAT_MODEL`.
+
 ## Develop
 
 ```bash

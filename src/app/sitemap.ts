@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { aiHelpHub, aiHelpTowns, aiHelpUrl } from "@/config/ai-help";
 import { aiTimeSaverUrl } from "@/config/ai-time-saver";
+import { chatPage } from "@/config/chat";
 import { consultingPages } from "@/config/consulting";
 import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import { site } from "@/config/site";
 import { whichAiToolUrl } from "@/config/which-ai-tool";
 
-const updated = "2026-12-23";
+const updated = "2026-12-25";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -15,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: updated,
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: chatPage.url,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     ...consultingPages.map(
       (page): MetadataRoute.Sitemap[number] => ({

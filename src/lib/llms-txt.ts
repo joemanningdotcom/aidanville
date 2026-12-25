@@ -1,3 +1,4 @@
+import { chatPage } from "@/config/chat";
 import { aiHelpHub, aiHelpTowns } from "@/config/ai-help";
 import { aiTimeSaver } from "@/config/ai-time-saver";
 import { aiConsulting, techConsulting } from "@/config/consulting";
@@ -52,6 +53,10 @@ Gyms and studios are the lead niche.
 
 - [${starterPacks.title}](${starterPacks.url})
 ${packs}
+
+## Chat
+
+- [${chatPage.title}](${chatPage.url}): ${chatPage.description}
 
 ## Free pages
 
