@@ -192,7 +192,7 @@ export function HomePage() {
             <Link href="/ai-help/san-ramon" className={`font-semibold underline underline-offset-4 ${focusRing}`}>
               San Ramon
             </Link>
-            . Gyms and studios are the lead niche, with starter packs for salons, dentists, realtors, and restaurants.
+            . Gyms and studios are the lead niche, with starter packs for salons, dentists, realtors, restaurants, and contractors.
           </p>
         </div>
       </section>

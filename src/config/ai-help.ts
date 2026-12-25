@@ -186,7 +186,7 @@ export const aiHelpTowns = [
       "I set up everyday AI tools for those jobs and teach you to run them. You stay the one who talks to the customer, and you still check the numbers.",
     ],
     summary:
-      "Small strip centers, and the home-service pros who write quotes between jobs.",
+      "Small strip centers, and the home-service pros who write quotes between jobs. Contractors can read the No Estimate Left Behind starter pack.",
     automations: [
       {
         title: "Missed-call text back",

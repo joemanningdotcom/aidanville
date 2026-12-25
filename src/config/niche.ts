@@ -34,6 +34,9 @@ export type NichePageContent = {
   tools: readonly string[];
   valueTitle: string;
   value: readonly string[];
+  /** Optional plain labels under the value section. */
+  fitGood?: string;
+  fitNotYet?: string;
   /** Labeled illustration. Not a quote and not our fee. */
   exampleMath?: {
     title: string;

@@ -120,6 +120,18 @@ export function NichePage({ page }: { page: NichePageContent }) {
                 {paragraph}
               </p>
             ))}
+            {page.fitGood && page.fitNotYet ? (
+              <dl className="mt-6 space-y-4">
+                <div className="rounded-3xl border border-line bg-card px-5 py-5">
+                  <dt className="font-display text-xl font-extrabold">Good fit</dt>
+                  <dd className="mt-2 text-lg leading-relaxed text-muted">{page.fitGood}</dd>
+                </div>
+                <div className="rounded-3xl border border-line bg-card px-5 py-5">
+                  <dt className="font-display text-xl font-extrabold">Probably not yet</dt>
+                  <dd className="mt-2 text-lg leading-relaxed text-muted">{page.fitNotYet}</dd>
+                </div>
+              </dl>
+            ) : null}
           </section>
 
           {page.exampleMath ? (

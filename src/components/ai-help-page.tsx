@@ -245,6 +245,13 @@ export function AiHelpTownPage({ town }: { town: AiHelpTown }) {
                 {town.niche.after}
               </p>
             ) : null}
+            <p className="mt-4 text-lg leading-relaxed">
+              Remodelers, builders, and trades can read{" "}
+              <Link href="/for/contractors" className={textLink}>
+                No Estimate Left Behind
+              </Link>
+              .
+            </p>
             <ul className="mt-4 space-y-2 text-lg">
               {others.map((other) => (
                 <li key={other.slug}>

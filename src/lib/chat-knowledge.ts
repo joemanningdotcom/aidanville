@@ -111,7 +111,7 @@ export function groundedChatReply(message: string): string {
       "clinic",
     ])
   ) {
-    return `This is for local shops, clinics, studios, and offices. Gyms and studios are the lead niche, and there are starter packs for salons, dentists, realtors, and restaurants too. Tell me the kind of business and the chore that fills the week. ${REACH_OUT}`;
+    return `This is for local shops, clinics, studios, and offices. Gyms and studios are the lead niche, and there are starter packs for salons, dentists, realtors, restaurants, and contractors too. Tell me the kind of business and the chore that fills the week. ${REACH_OUT}`;
   }
 
   if (

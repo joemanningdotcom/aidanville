@@ -132,7 +132,7 @@ export const aiConsulting: ConsultingPage = {
   intro: [
     "ChatGPT, Claude, Gemini, Copilot, AI image generators, and the rest. The useful part is not another login. It is a repeating job done with less chasing: the reminder, the follow-up, the review reply, the inbox.",
     "I set that up in your voice, for a fixed price, and I teach you to fish. You still approve anything that goes out under your name.",
-    "This is for shops, clinics, studios, and offices in Danville, Alamo, San Ramon, and the rest of the Tri-Valley. Gyms and studios are the lead niche. The other starter packs are for salons, dentists, realtors, and restaurants.",
+    "This is for shops, clinics, studios, and offices in Danville, Alamo, San Ramon, and the rest of the Tri-Valley. Gyms and studios are the lead niche. The other starter packs are for salons, dentists, realtors, restaurants, and contractors.",
   ],
   helpTitle: "What AI consulting covers",
   helpLead: "Everyday tools, set up for the work already on the desk.",
@@ -157,7 +157,7 @@ export const aiConsulting: ConsultingPage = {
   whoTitle: "Who this is for",
   who: [
     "Owners in Danville, Alamo, San Ramon, and the Tri-Valley who want the tools set up, not a pile of videos.",
-    "Gyms and studios first, and also salons, dental offices, realtors, restaurants, and other local businesses.",
+    "Gyms and studios first, and also salons, dental offices, realtors, restaurants, contractors, and other local businesses.",
     "A team that should be able to run the setup after the handoff.",
   ],
   pricingTitle: "What it costs",
@@ -191,7 +191,7 @@ export const aiConsulting: ConsultingPage = {
     },
   ],
   relatedLead:
-    "The town pages say how this looks in Danville, Alamo, and San Ramon. The starter packs say how it looks for a gym, a salon, a dental office, a realtor, or a restaurant. Gyms and studios are the lead niche.",
+    "The town pages say how this looks in Danville, Alamo, and San Ramon. The starter packs say how it looks for a gym, a salon, a dental office, a realtor, a restaurant, or a contractor. Gyms and studios are the lead niche.",
   ctaBody: "Tell me the town, and the chore that eats the week.",
 };
 
