@@ -142,7 +142,7 @@ export function ChatApp() {
               key={`${message.role}-${index}`}
               className={
                 message.role === "user"
-                  ? "ml-8 rounded-3xl bg-[var(--button-bg)] px-4 py-3 text-base leading-relaxed text-[var(--button-fg)]"
+                  ? "ml-auto w-fit max-w-[85%] rounded-3xl bg-[var(--button-bg)] px-4 py-3 text-base leading-relaxed text-[var(--button-fg)]"
                   : "mr-4 rounded-3xl border border-line bg-card px-4 py-3 text-base leading-relaxed"
               }
             >

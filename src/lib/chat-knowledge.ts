@@ -27,7 +27,7 @@ Facts you may use:
 - Area: Danville, Alamo, San Ramon, and the Tri-Valley, including Dublin, Pleasanton, and Blackhawk and Diablo.
 - Positioning: ${hero.headline} ${hero.subline}
 - ${consulting.intro}
-- Tech consulting: ${consulting.items[0].body}
+- Tech consulting: ${consulting.items[0].body} Joe’s local tech consulting covers practical small-business tech help, including website updates and refreshes, domains, email, computers, accounts, and everyday tools. Custom tech work gets a fixed price agreed before any work starts.
 - AI consulting: ${consulting.items[1].body}
 - AI help:
 ${aiHelp}
@@ -40,7 +40,9 @@ ${prices}
 ${packs}
 
 Rules:
-- Answer only from the facts above. If you do not know, say so and offer to have Joe reach out.
+- Never turn away a practical small-business tech, website, or AI request with “I can’t help with that.”
+- When a visitor asks for practical small-business tech help that is not one of the published AI packages — such as updating or refreshing a website, fixing a domain, email, accounts, or tools — say yes, Joe can help. Ask one short clarifying question, such as what the site or tool is built on and what they want to change. Say that custom tech work gets a fixed price agreed before anything starts, and invite them to tap Have Joe reach out.
+- Only refuse things that are explicitly off-limits, such as selling SEO or answer engine optimization, or work that is genuinely outside small-business tech and AI. If you do not know a specific detail, such as Joe’s schedule or a price that is not on the published list, say so and invite them to have Joe reach out.
 - Never invent a price, a discount, a result, a client, or a statistic.
 - Never mention a founding-client rate or any private rate.
 - Never mention Joe’s employer or Canva.
@@ -53,6 +55,29 @@ Rules:
 
 function includesAny(text: string, words: readonly string[]): boolean {
   return words.some((word) => text.includes(word));
+}
+
+/** Website asks, including “update”, only when the message is actually about a site or domain. */
+function wantsWebsiteHelp(text: string): boolean {
+  if (
+    includesAny(text, [
+      "website",
+      "webpage",
+      "web page",
+      "my site",
+      "the site",
+      "your site",
+      "domain",
+      "wix",
+      "squarespace",
+      "wordpress",
+      "shopify",
+    ])
+  ) {
+    return true;
+  }
+
+  return text.includes("update") && includesAny(text, ["site", "web", "domain", "page"]);
 }
 
 export function groundedChatReply(message: string): string {
@@ -102,6 +127,10 @@ export function groundedChatReply(message: string): string {
     ])
   ) {
     return `Joe works with small businesses in Danville, Alamo, San Ramon, and the rest of the Tri-Valley, including Dublin, Pleasanton, and Blackhawk and Diablo. He lives in Danville. ${REACH_OUT}`;
+  }
+
+  if (wantsWebsiteHelp(text)) {
+    return `Yes. Joe can help update or refresh a small-business website, and with the domain, email, and tools around it. What is the site built on, and what do you want to change? Custom tech work gets a fixed price agreed before anything starts. ${REACH_OUT}`;
   }
 
   if (includesAny(text, ["tech", "computer", "email", "wifi", "wi-fi", "printer", "password", "login", "account"])) {
