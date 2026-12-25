@@ -16,7 +16,7 @@ export const contractors = {
   navLabel: "Contractors, remodelers & trades",
   linkLabel: "No Estimate Left Behind",
   crumb: "Contractors, remodelers & trades",
-  title: "No Estimate Left Behind for contractors",
+  title: "AI help for contractors: No Estimate Left Behind",
   description: `Every inquiry gets a reply and every estimate gets a follow-up. For contractors in Danville and the Tri-Valley, ${publicPriceFloor}. Not hourly.`,
   eyebrow: "Contractors, remodelers & trades · Danville and the Tri-Valley",
   headline: "No Estimate Left Behind",
@@ -44,7 +44,7 @@ export const contractors = {
     },
     {
       title: "A review ask after the job",
-      body: "When the job is finished and the customer is happy, one plain ask for a review. Not before the work is done, and not a blast to everyone you have ever quoted.",
+      body: "Once the job is finished, the same plain ask for a review goes to every customer. Not before the work is done, and not a blast to everyone you have ever quoted.",
     },
   ],
   botTitle: "The answers bot, on Full Setup",
@@ -60,10 +60,7 @@ export const contractors = {
     "The email and texting tools you already use",
   ],
   valueTitle: "Good fit, or probably not yet",
-  value: [
-    "A good fit is a week where the same messages go out again and again, and estimates go quiet because nobody has time to chase them.",
-    "Probably not yet if you get very few inquiries, if you want custom software built, or if nobody can approve what goes out under the business name.",
-  ],
+  value: ["Use these two checks before you book a chat."],
   fitGood:
     "The same messages go out every week, and estimates go quiet because nobody chases them.",
   fitNotYet:
@@ -75,7 +72,7 @@ export const contractors = {
     {
       question: "What does this actually send?",
       answer:
-        "It sends three kinds of messages. A reply to a new inquiry that asks for the town, the job, the timing, and photos. A polite follow-up after an estimate, then one more, stopping when the customer answers. A review ask after the job is finished and the customer is happy. You approve anything that goes out under your name.",
+        "It sends three kinds of messages. A reply to a new inquiry that asks for the town, the job, the timing, and photos. A polite follow-up after an estimate, then one more, stopping when the customer answers. Once the job is finished, the same plain ask for a review goes to every customer. You approve anything that goes out under your name.",
     },
     {
       question: "Do I have to change my job software?",
@@ -89,7 +86,9 @@ export const contractors = {
     },
     {
       question: "What does it cost, and is it hourly?",
-      answer: pricingAnswer("No. A contractor should know the price before we start."),
+      answer: pricingAnswer(
+        `Setups are ${quickWin.price} or ${fullSetup.price}, fixed, not hourly.`,
+      ),
     },
     {
       question: "Is this for a one- or two-person crew?",
