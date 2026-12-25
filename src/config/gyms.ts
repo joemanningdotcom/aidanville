@@ -23,7 +23,7 @@ export const gyms = {
   pitch:
     "Every trial gets a follow-up and every no-show gets a nudge, without you remembering to send it.",
   intro: [
-    "If you run a gym or a studio, the front desk disappears into follow-up. A trial signs up and nobody writes. Someone misses a class. A member who liked the third visit is never asked for a review.",
+    "If you run a gym or a studio, the front desk disappears into follow-up. A trial signs up and nobody writes. Someone misses a class. A member is never asked for a review after the third visit.",
     "I set that up with everyday AI tools and teach you to run it yourself. You still approve anything that goes out under your name. I teach you to fish, so the desk can do a normal week without me.",
     "A gym owner in Danville was my first client. The same help is for studios in Alamo, San Ramon, and the rest of the Tri-Valley.",
   ],

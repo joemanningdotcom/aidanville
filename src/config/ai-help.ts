@@ -96,7 +96,7 @@ export const aiHelpTowns = [
       "AI help for Danville small businesses on and around Hartz Avenue. A fixed-price setup for missed calls, reminders, reviews, and the inbox. Not hourly.",
     eyebrow: "Danville, California",
     intro: [
-      "If you run a gym, a salon, a dental office, a realtor’s desk, a restaurant, or a shop on Hartz Avenue, the week disappears into the same chores. The phone rings while you are with someone. A reminder never goes out. A happy customer leaves, and nobody asks for a review.",
+      "If you run a gym, a salon, a dental office, a realtor’s desk, a restaurant, or a shop on Hartz Avenue, the week disappears into the same chores. The phone rings while you are with someone. A reminder never goes out. A customer leaves, and nobody asks for a review.",
       "I live in Danville. I set up everyday AI tools for those chores, in plain English, and I teach you to run them yourself. A local gym owner was my first client. The same kind of help fits a boutique, a contractor who works for neighbors, or a front desk that is already busy.",
       "This is a fixed price for a specific job. You still approve anything that goes out under your name.",
     ],
@@ -182,7 +182,7 @@ export const aiHelpTowns = [
     eyebrow: "Alamo, California",
     intro: [
       "Alamo does not have a long downtown. Most of the businesses I have in mind sit in a small strip center, or they work out of a truck: a dentist between patients, a landscaper between yards, an electrician writing the quote at the kitchen table after the kids are in bed.",
-      "The chores are ordinary. A call comes in while you are on a job. An estimate sits in your notes. The invoice goes out late. A happy customer is never asked for a review.",
+      "The chores are ordinary. A call comes in while you are on a job. An estimate sits in your notes. The invoice goes out late. A customer is never asked for a review.",
       "I set up everyday AI tools for those jobs and teach you to run them. You stay the one who talks to the customer, and you still check the numbers.",
     ],
     summary:
@@ -206,7 +206,7 @@ export const aiHelpTowns = [
       },
       {
         title: "A review ask after the work",
-        body: "When the work was in someone’s house, the next job often comes from a neighbor who read about it. One ask, after the customer is happy, and not before.",
+        body: "When the work was in someone’s house, the next job often comes from a neighbor who read about it. Once the job is done, the same plain ask for a review goes to every customer, and not before.",
       },
     ],
     howLead:
