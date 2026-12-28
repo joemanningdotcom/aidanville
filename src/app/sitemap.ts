@@ -7,7 +7,7 @@ import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import { site } from "@/config/site";
 import { whichAiToolUrl } from "@/config/which-ai-tool";
 
-const updated = "2026-12-25";
+const updated = "2026-12-28";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { aiHelpTowns } from "@/config/ai-help";
 import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import {
   about,
@@ -181,17 +182,21 @@ export function HomePage() {
           </ul>
           <p className="mt-8 max-w-3xl text-lg leading-relaxed">
             Local pages for{" "}
-            <Link href="/ai-help/danville" className={`font-semibold underline underline-offset-4 ${focusRing}`}>
-              Danville
-            </Link>
-            ,{" "}
-            <Link href="/ai-help/alamo" className={`font-semibold underline underline-offset-4 ${focusRing}`}>
-              Alamo
-            </Link>
-            , and{" "}
-            <Link href="/ai-help/san-ramon" className={`font-semibold underline underline-offset-4 ${focusRing}`}>
-              San Ramon
-            </Link>
+            {aiHelpTowns.map((town, index) => {
+              const last = index === aiHelpTowns.length - 1;
+              const first = index === 0;
+              return (
+                <span key={town.slug}>
+                  {first ? null : last ? ", and " : ", "}
+                  <Link
+                    href={town.path}
+                    className={`font-semibold underline underline-offset-4 ${focusRing}`}
+                  >
+                    {town.name}
+                  </Link>
+                </span>
+              );
+            })}
             . Gyms and studios are the lead niche, with starter packs for salons, dentists, realtors, restaurants, and contractors.
           </p>
         </div>

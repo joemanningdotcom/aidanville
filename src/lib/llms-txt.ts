@@ -27,7 +27,7 @@ export function llmsTxt(): string {
 
 > ${site.description}
 
-AI Danville is local consulting for tech and AI. Joe Manning works with small businesses in Danville, Alamo, San Ramon, and the Tri-Valley. The published setup prices are fixed. They are not hourly.
+AI Danville is local consulting for tech and AI. Joe Manning lives in Danville and works with small businesses in Danville, Alamo, San Ramon, Pleasanton, Dublin, and Blackhawk and Diablo. He drives over, or works remotely. The published setup prices are fixed. They are not hourly.
 
 ## Services
 

@@ -15,7 +15,16 @@ export const site = {
   description:
     "Local tech and AI consulting for small businesses in Danville, Alamo, San Ramon, and the Tri-Valley. Joe Manning helps with the computers, accounts, and everyday AI tools that eat the week, and teaches owners and staff to run them.",
   copyrightYear: 2026,
-  areaServed: ["Danville", "Alamo", "San Ramon", "Tri-Valley"] as const,
+  areaServed: [
+    "Danville",
+    "Alamo",
+    "San Ramon",
+    "Pleasanton",
+    "Dublin",
+    "Blackhawk",
+    "Diablo",
+    "Tri-Valley",
+  ] as const,
   // TODO(Joe): replace with the real inbox
   email: "hello@aidanville.com",
 };

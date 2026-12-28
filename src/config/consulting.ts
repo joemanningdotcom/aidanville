@@ -173,7 +173,7 @@ export const aiConsulting: ConsultingPage = {
     {
       question: "Which towns do you serve?",
       answer:
-        "Danville, Alamo, San Ramon, and the rest of the Tri-Valley, including Dublin, Pleasanton, and Blackhawk and Diablo. Danville, Alamo, and San Ramon each have a local page.",
+        "Danville, Alamo, San Ramon, Pleasanton, Dublin, and Blackhawk and Diablo. Each of those towns has a local page.",
     },
     {
       question: "Is AI consulting billed by the hour?",
@@ -191,7 +191,7 @@ export const aiConsulting: ConsultingPage = {
     },
   ],
   relatedLead:
-    "The town pages say how this looks in Danville, Alamo, and San Ramon. The starter packs say how it looks for a gym, a salon, a dental office, a realtor, a restaurant, or a contractor. Gyms and studios are the lead niche.",
+    "The town pages say how this looks in Danville, Alamo, San Ramon, Pleasanton, Dublin, and Blackhawk and Diablo. The starter packs say how it looks for a gym, a salon, a dental office, a realtor, a restaurant, or a contractor. Gyms and studios are the lead niche.",
   ctaBody: "Tell me the town, and the chore that eats the week.",
 };
 

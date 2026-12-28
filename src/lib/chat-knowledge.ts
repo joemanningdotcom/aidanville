@@ -24,7 +24,7 @@ export function chatSystemPrompt(): string {
 
 Facts you may use:
 - Business: ${site.name}. Owner: ${site.owner}.
-- Area: Danville, Alamo, San Ramon, and the Tri-Valley, including Dublin, Pleasanton, and Blackhawk and Diablo.
+- Area: Danville, Alamo, San Ramon, Pleasanton, Dublin, and Blackhawk and Diablo. Each of those towns has a local page under /ai-help. Joe lives in Danville and drives over, or works remotely.
 - Positioning: ${hero.headline} ${hero.subline}
 - ${consulting.intro}
 - Tech consulting: ${consulting.items[0].body} Joe’s local tech consulting covers practical small-business tech help, including website updates and refreshes, domains, email, computers, accounts, and everyday tools. Custom tech work gets a fixed price agreed before any work starts.
@@ -122,11 +122,13 @@ export function groundedChatReply(message: string): string {
       "tri-valley",
       "dublin",
       "pleasanton",
+      "blackhawk",
+      "diablo",
       "where",
       "town",
     ])
   ) {
-    return `Joe works with small businesses in Danville, Alamo, San Ramon, and the rest of the Tri-Valley, including Dublin, Pleasanton, and Blackhawk and Diablo. He lives in Danville. ${REACH_OUT}`;
+    return `Joe works with small businesses in Danville, Alamo, San Ramon, Pleasanton, Dublin, and Blackhawk and Diablo. Each of those towns has a local page. He lives in Danville, and he drives over or works remotely. ${REACH_OUT}`;
   }
 
   if (wantsWebsiteHelp(text)) {
