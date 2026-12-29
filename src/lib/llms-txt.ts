@@ -4,6 +4,7 @@ import { aiTimeSaver } from "@/config/ai-time-saver";
 import { aiConsulting, techConsulting } from "@/config/consulting";
 import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import { homeFaqs, howItWorks, site, websiteOffers } from "@/config/site";
+import { startPage } from "@/config/start";
 import { pricingPage, websitesPage } from "@/config/websites";
 import { whichAiTool } from "@/config/which-ai-tool";
 
@@ -36,6 +37,7 @@ AI Danville builds a website you can update by email. Joe Manning is the one loc
 - [${techConsulting.headline}](${techConsulting.url}): ${techConsulting.answer}
 - [${aiConsulting.headline}](${aiConsulting.url}): ${aiConsulting.answer}
 - [${pricingPage.headline}](${pricingPage.url}): ${pricingPage.intro}
+- [${startPage.headline}](${startPage.url}): ${startPage.intro[0]}
 
 ## Published prices
 
@@ -66,6 +68,7 @@ ${packs}
 
 ## Free pages
 
+- [${startPage.headline}](${startPage.url}): ${startPage.automationLead}
 - [${whichAiTool.title}](${site.canonicalUrl}${whichAiTool.path})
 - [${aiTimeSaver.title}](${site.canonicalUrl}${aiTimeSaver.path})
 

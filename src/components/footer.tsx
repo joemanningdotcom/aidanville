@@ -13,6 +13,7 @@ const footerLinks = [
   { href: "/chat", label: "Chat" },
   { href: "/websites", label: "Websites" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/start", label: "Which option fits" },
   { href: "/tech", label: "Tech consulting" },
   { href: "/ai", label: "AI consulting" },
   { href: "/ai-help", label: "AI help in the Tri-Valley" },

@@ -5,6 +5,7 @@ import { chatPage } from "@/config/chat";
 import { consultingPages } from "@/config/consulting";
 import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import { site } from "@/config/site";
+import { startPage } from "@/config/start";
 import { pricingPage, websitesPage } from "@/config/websites";
 import { whichAiToolUrl } from "@/config/which-ai-tool";
 
@@ -26,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: pricingPage.url,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: startPage.url,
       lastModified: updated,
       changeFrequency: "monthly",
       priority: 0.8,

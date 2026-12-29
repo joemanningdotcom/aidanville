@@ -1,6 +1,6 @@
 import { howItWorks, pricingGroups, publicPriceFloor, websiteOffers } from "@/config/site";
 
-export function PriceLadder() {
+export function PriceLadder({ anchors = false }: { anchors?: boolean }) {
   const launch = websiteOffers.launch;
   const care = websiteOffers.care;
 
@@ -22,7 +22,8 @@ export function PriceLadder() {
           {[launch, care].map((tier) => (
             <li
               key={tier.id}
-              className="flex flex-col rounded-3xl border border-line bg-card px-6 py-7"
+              id={anchors ? tier.id : undefined}
+              className="flex scroll-mt-24 flex-col rounded-3xl border border-line bg-card px-6 py-7"
             >
               <h4 className="font-display text-2xl font-extrabold">{tier.name}</h4>
               <p className="mt-4 font-display text-3xl font-extrabold tracking-tight">{tier.price}</p>
@@ -51,7 +52,8 @@ export function PriceLadder() {
                 {tiers.map((tier) => (
                   <li
                     key={tier.id}
-                    className="flex flex-col rounded-3xl border border-line bg-card px-6 py-7"
+                    id={anchors ? tier.id : undefined}
+                    className="flex scroll-mt-24 flex-col rounded-3xl border border-line bg-card px-6 py-7"
                   >
                     <h4 className="font-display text-2xl font-extrabold">{tier.name}</h4>
                     <p className="mt-4 font-display text-3xl font-extrabold tracking-tight">

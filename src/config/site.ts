@@ -185,6 +185,10 @@ export type Offer = {
   description: string;
   amount: number;
   billing: OfferBilling;
+  automations?: string;
+  answersBot?: string;
+  timeToLive?: string;
+  handoff?: string;
 };
 
 export const pricingGroups = [
@@ -210,6 +214,10 @@ export const howItWorks = {
       description: "Two automations, live in 1 week, with a 30-minute handoff.",
       amount: 500,
       billing: "once",
+      automations: "Two automations",
+      answersBot: "No",
+      timeToLive: "1 week",
+      handoff: "30-minute handoff",
     },
     {
       id: "full-setup",
@@ -222,6 +230,10 @@ export const howItWorks = {
         "Three automations plus one answers bot (an FAQ and booking helper), live in 2 weeks, with a 60-minute handoff.",
       amount: 900,
       billing: "once",
+      automations: "Three automations",
+      answersBot: "Yes. One answers bot, an FAQ and booking helper.",
+      timeToLive: "2 weeks",
+      handoff: "60-minute handoff",
     },
     {
       id: "care",

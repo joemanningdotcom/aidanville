@@ -17,6 +17,7 @@ import {
   type HelpIconName,
 } from "@/config/site";
 import { websitesPage } from "@/config/websites";
+import { startPage } from "@/config/start";
 import { PriceLadder } from "@/components/price-ladder";
 import { aiTimeSaver } from "@/config/ai-time-saver";
 import { whichAiTool } from "@/config/which-ai-tool";
@@ -177,6 +178,16 @@ export function HomePage() {
             {howItWorks.title}
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{howItWorks.intro}</p>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed">
+            Not sure which?{" "}
+            <Link
+              href={startPage.path}
+              className={`rounded-md font-semibold underline underline-offset-4 ${focusRing}`}
+            >
+              See which option fits
+            </Link>
+            .
+          </p>
           <PriceLadder />
           <div className="mt-10">
             <h3 className="font-display text-2xl font-extrabold tracking-tight">

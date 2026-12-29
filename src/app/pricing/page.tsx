@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PriceLadder } from "@/components/price-ladder";
 import { pricingPage } from "@/config/websites";
+import { startPage } from "@/config/start";
 import { contact, hero, howItWorks, site, websiteContactHref } from "@/config/site";
 import { contentPageMetadata } from "@/lib/metadata";
 
@@ -26,8 +27,18 @@ export default function Page() {
             {pricingPage.headline}
           </h1>
           <p className="mt-5 text-lg leading-relaxed">{pricingPage.intro}</p>
+          <p className="mt-4 text-lg leading-relaxed">
+            Not sure which?{" "}
+            <Link
+              href={startPage.path}
+              className={`rounded-md font-semibold underline underline-offset-4 ${focusRing}`}
+            >
+              See which option fits
+            </Link>
+            .
+          </p>
         </header>
-        <PriceLadder />
+        <PriceLadder anchors />
         <p className="mt-8 max-w-3xl text-lg font-semibold leading-relaxed">{howItWorks.footnote}</p>
         <p className="mt-8">
           <Link href={websiteContactHref} className={`btn-solid text-lg ${focusRing}`}>
