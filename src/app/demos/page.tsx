@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Poppins } from "next/font/google";
+import { websiteOffers } from "@/config/site";
+
+const launch = websiteOffers.launch;
+const care = websiteOffers.care;
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -12,7 +16,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Website demos",
   description:
-    "See what a managed small-business website from AI Danville could look like. $500 design and launch, optional $79/month care.",
+    `See what a managed small-business website from AI Danville could look like. ${launch.price} design and launch, optional ${care.price} care.`,
   alternates: { canonical: "https://aidanville.com/demos" },
 };
 
@@ -52,8 +56,8 @@ export default function DemosIndexPage() {
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
         Three fictional local businesses, each with its own look. A real site
         would use your name, photos, services, and booking tools. Design and
-        launch is $500. Optional hosting, maintenance, and minor updates are
-        $79/month.
+        launch is {launch.price}. Optional hosting, maintenance, and minor updates are
+        {care.price}.
       </p>
       <p className="mt-4">
         <Link href="/websites" className="btn-solid">
@@ -80,7 +84,7 @@ export default function DemosIndexPage() {
                   {demo.name}
                 </span>
                 <span className="mt-3 block text-sm leading-relaxed text-muted">
-                  $500 design and launch. Optional $79/month care.{" "}
+                  {launch.price} design and launch. Optional {care.price} care.{" "}
                   <span className="underline">View the demo</span>
                 </span>
               </span>
@@ -91,7 +95,10 @@ export default function DemosIndexPage() {
 
       <p className="mt-10 max-w-2xl text-base leading-relaxed text-muted">
         Want a site like these for your business?{" "}
-        <Link href="/websites">Read the $500 / $79 website offer</Link>.
+        <Link href="/websites">
+          Read the {launch.price} / {care.price.replace("/month", "")} website offer
+        </Link>
+        .
       </p>
     </div>
   );

@@ -140,19 +140,19 @@ export const publicPriceFloor = "from $500";
 
 /**
  * Managed website prices. The only place these numbers live.
- * Do not paste $500, $250, or $79 into page copy.
+ * Do not paste $750, $375, or $79 into page copy.
  */
 export const websiteOffers = {
   launch: {
     id: "website-launch",
     name: "Website design + launch",
-    price: "$500",
+    price: "$750",
     priceNote: "fixed",
-    pricePhrase: "$500 fixed",
-    payment: "Paid $250 to start the design and $250 at launch.",
-    startPrice: "$250",
-    launchPrice: "$250",
-    amount: 500,
+    pricePhrase: "$750 fixed",
+    payment: "Paid $375 to start the design and $375 at launch.",
+    startPrice: "$375",
+    launchPrice: "$375",
+    amount: 750,
     description:
       "Design and launch for a local business site of up to 5 pages. One design direction, 2 rounds of revisions, a contact form, and a mobile-friendly layout.",
   },
