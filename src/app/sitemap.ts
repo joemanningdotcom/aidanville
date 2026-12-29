@@ -84,5 +84,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
       }),
     ),
+    {
+      url: `${site.canonicalUrl}/demos`,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${site.canonicalUrl}/demos/copper-joist`,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${site.canonicalUrl}/demos/mira-house`,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${site.canonicalUrl}/demos/fig-foil`,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
   ];
 }

@@ -15,6 +15,11 @@ export function SiteChrome({
 }) {
   const pathname = usePathname();
   const chat = pathname === "/chat";
+  const standaloneDemo = pathname.startsWith("/demos/") && pathname !== "/demos/";
+
+  if (standaloneDemo) {
+    return children;
+  }
 
   if (chat) {
     return (
