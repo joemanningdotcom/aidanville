@@ -11,9 +11,9 @@ export const site = {
   /** Canonical domain. The first deploy will be a Vercel URL; this stays the public address. */
   domain: "aidanville.com",
   canonicalUrl: "https://aidanville.com",
-  tagline: "Local tech and AI consulting",
+  tagline: "Websites, tech, and AI for local businesses",
   description:
-    "Local tech and AI consulting for small businesses in Danville, Alamo, San Ramon, and the Tri-Valley. Joe Manning helps with the computers, accounts, and everyday AI tools that eat the week, and teaches owners and staff to run them.",
+    "A website you can update by email. Joe Manning in Danville handles the website and your domain, business email, and other everyday tech, at a published fixed price, with no hourly billing. Local tech and AI consulting sit beside it.",
   copyrightYear: 2026,
   areaServed: [
     "Danville",
@@ -30,8 +30,10 @@ export const site = {
 };
 
 export const nav = [
+  { href: "/websites", label: "Websites" },
   { href: "/tech", label: "Tech" },
   { href: "/ai", label: "AI" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
@@ -48,9 +50,9 @@ export const hero = {
 
 export const consulting = {
   id: "consulting",
-  title: "Two kinds of local help",
+  title: "Tech and AI consulting",
   intro:
-    "Tech when the computers, accounts, or tools are in the way. AI when a repeating chore can be set up and handed back to you. Same towns. Same plain English.",
+    "The website is the flagship. Tech and AI stay beside it. Tech when the computers, accounts, or tools are in the way. AI when a repeating chore can be set up and handed back to you. Same towns. Same plain English.",
   items: [
     {
       href: "/tech",
@@ -135,6 +137,38 @@ export const whatIHelpWith = {
 
 /** Public floor. Private rates are not published on this site. */
 export const publicPriceFloor = "from $500";
+
+/**
+ * Managed website prices. The only place these numbers live.
+ * Do not paste $500, $250, or $79 into page copy.
+ */
+export const websiteOffers = {
+  launch: {
+    id: "website-launch",
+    name: "Website design + launch",
+    price: "$500",
+    priceNote: "fixed",
+    pricePhrase: "$500 fixed",
+    payment: "Paid $250 to start the design and $250 at launch.",
+    startPrice: "$250",
+    launchPrice: "$250",
+    amount: 500,
+    description:
+      "Design and launch for a local business site of up to 5 pages. One design direction, 2 rounds of revisions, a contact form, and a mobile-friendly layout.",
+  },
+  care: {
+    id: "website-care",
+    name: "Website Care",
+    price: "$79/month",
+    priceNote: "recommended, optional",
+    pricePhrase: "$79/month",
+    amount: 79,
+    description:
+      "Recommended default, and still optional. Hosting management, domain and SSL watching, security and uptime checks, backups, and minor updates sent by email.",
+  },
+} as const;
+
+export const websiteContactHref = "/?topic=website#contact";
 
 export type OfferGroup = "setup" | "care" | "optional";
 
@@ -259,7 +293,13 @@ export function offerSentence(tier: PriceTier): string {
 
 /** Plain-English ladder for FAQ answers. Prices stay in this file. */
 export function pricingAnswer(opening: string): string {
-  return [opening, ...howItWorks.tiers.map(offerSentence), howItWorks.footnote].join(" ");
+  return [
+    opening,
+    `${websiteOffers.launch.name} is ${websiteOffers.launch.pricePhrase}. ${websiteOffers.launch.payment}`,
+    `${websiteOffers.care.name} is ${websiteOffers.care.pricePhrase}. ${websiteOffers.care.description}`,
+    ...howItWorks.tiers.map(offerSentence),
+    howItWorks.footnote,
+  ].join(" ");
 }
 
 /** Schema.org priceRange. The public floor, in one place. */
@@ -271,7 +311,7 @@ export const homeFaqs = [
   {
     question: "What does AI Danville do?",
     answer:
-      "AI Danville is local consulting for tech and AI. I help small businesses in Danville, Alamo, San Ramon, and the Tri-Valley with computers, accounts, and everyday AI tools, then teach the owner and staff to run them.",
+      "AI Danville builds a website you can update by email. I am Joe Manning in Danville, and I handle the website and your domain, business email, and other everyday tech, at a published fixed price, with no hourly billing. I also do local consulting for tech and AI.",
   },
   {
     question: "Where do you work?",
@@ -281,12 +321,40 @@ export const homeFaqs = [
   {
     question: "Do you only help with AI?",
     answer:
-      "No. Tech consulting covers the computers, email, accounts, and tools a shop already depends on. AI consulting covers setting up everyday AI tools and teaching people to use them. Some weeks need one. Some need both.",
+      "No. The flagship is a managed website. I also handle the domain, business email, and other everyday tech around it. AI consulting covers setting up everyday AI tools and teaching people to use them.",
+  },
+  {
+    question: `What does ${websiteOffers.care.price} Website Care cover?`,
+    answer: `Website Care is ${websiteOffers.care.pricePhrase}. It is the recommended default, and it is still optional. It covers hosting management, domain and SSL watching, security and uptime checks, backups, and minor updates sent by email. That is up to 30 minutes of small edits a month, handled within 2 business days. Unused time does not roll over.`,
+  },
+  {
+    question: "What if I need more than small edits?",
+    answer:
+      "Small edits are text, photos, hours, prices, or a new section on an existing page, up to 30 minutes a month on Website Care. A new page beyond 5, an online store, a custom app, or a bigger change is quoted as a fixed price before any work starts.",
+  },
+  {
+    question: "Do I own my domain and site?",
+    answer:
+      "Yes. The domain is registered in your name and paid by you. The site is yours. If you cancel Website Care, you keep the site files and the domain.",
+  },
+  {
+    question: "What if I cancel Website Care?",
+    answer:
+      "You keep the site files and the domain. Care is the recommended default, and it is still optional. Canceling it does not take the site or the domain away from you.",
+  },
+  {
+    question: "Can you redo my existing site?",
+    answer: `Yes. I can redo an existing site as a new design and launch, ${websiteOffers.launch.pricePhrase}. You send the text, photos, and logo you already have, or I use clearly licensed stock. The same scope limits apply.`,
+  },
+  {
+    question: "How long does a website take?",
+    answer:
+      "I aim for about 2 weeks once the content is in. That means the text, photos, and logo, or a clear OK to use licensed stock. The clock starts when I have what the pages need.",
   },
   {
     question: "Do you charge by the hour?",
     answer: pricingAnswer(
-      "The published setup prices are fixed, and they are not hourly. Tech work that is not on that list gets a fixed price before anything starts.",
+      "The published website and setup prices are fixed, and they are not hourly. Tech work that is not on that list gets a fixed price before anything starts.",
     ),
   },
   {
@@ -301,7 +369,7 @@ export const about = {
   title: "About",
   paragraphs: [
     "I’m Joe Manning, a Danville dad who helps his neighbors.",
-    "If you run a shop, a clinic, a studio, or an office in Danville, Alamo, San Ramon, or the Tri-Valley, I do local consulting for tech and AI. That can be the email that will not send, the accounts nobody can find, or everyday AI tools — ChatGPT, Claude, Gemini, Copilot, AI image generators, and the rest — set up and taught so you and your staff run them yourselves. I teach you to fish, in plain English.",
+    "If you run a shop, a clinic, a studio, or an office in Danville, Alamo, San Ramon, or the Tri-Valley, I build a website you can update by email, and I do local consulting for tech and AI. That can be the site, the email that will not send, the accounts nobody can find, or everyday AI tools — ChatGPT, Claude, Gemini, Copilot, AI image generators, and the rest — set up and taught so you and your staff run them yourselves. I teach you to fish, in plain English.",
   ],
   photo: {
     src: "/brand/joe.jpg",
@@ -324,7 +392,7 @@ export const contact = {
   id: "contact",
   title: "Book a free 20-min chat",
   intro:
-    "Tell me about the business, the town, and whether it is the tech, the AI, or both. I’ll reply by email. Twenty minutes, and no pitch.",
+    "Tell me about the business, the town, and whether it is a website, the tech, the AI, or more than one. I’ll reply by email. Twenty minutes, and no pitch.",
   mailtoLead: "Or email",
   submit: "Send",
   sending: "Sending…",
@@ -362,7 +430,7 @@ export const contact = {
     },
     message: {
       label: "What’s eating your time?",
-      placeholder: "The tech problem, the chore, or both",
+      placeholder: "The website, the tech problem, the chore, or more than one",
       autoComplete: "off",
     },
   },

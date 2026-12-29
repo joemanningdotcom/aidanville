@@ -8,7 +8,8 @@ import {
   type AiHelpTown,
 } from "@/config/ai-help";
 import { aiTimeSaver } from "@/config/ai-time-saver";
-import { contact, hero, howItWorks, site } from "@/config/site";
+import { contact, hero, howItWorks, site, websiteContactHref } from "@/config/site";
+import { websiteCta, websitesPage } from "@/config/websites";
 import { PriceLadder } from "@/components/price-ladder";
 import { whichAiTool } from "@/config/which-ai-tool";
 import { aiHelpCrumbs, aiHelpJsonLd } from "@/lib/ai-help-jsonld";
@@ -266,6 +267,21 @@ export function AiHelpTownPage({ town }: { town: AiHelpTown }) {
                 </Link>
               </li>
             </ul>
+          </section>
+
+          <section aria-labelledby="website-heading" className="mt-16 max-w-3xl">
+            <h2 id="website-heading" className={heading}>
+              {websiteCta.title}
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">{websiteCta.body}</p>
+            <p className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link href={websitesPage.path} className={textLink}>
+                {websiteCta.pageLabel}
+              </Link>
+              <Link href={websiteContactHref} className={textLink}>
+                {websiteCta.contactLabel}
+              </Link>
+            </p>
           </section>
 
           <RelatedLinks lead={town.relatedLead} />

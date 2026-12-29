@@ -2,7 +2,8 @@ import Link from "next/link";
 import { aiHelpTowns } from "@/config/ai-help";
 import type { NichePageContent } from "@/config/niche";
 import { starterPackPages, starterPacks } from "@/config/starter-packs";
-import { contact, hero, howItWorks, site } from "@/config/site";
+import { contact, hero, howItWorks, site, websiteContactHref } from "@/config/site";
+import { websiteCta, websitesPage } from "@/config/websites";
 import { nicheJsonLd } from "@/lib/niche-jsonld";
 import { PriceLadder } from "@/components/price-ladder";
 
@@ -230,6 +231,21 @@ export function NichePage({ page }: { page: NichePageContent }) {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section aria-labelledby="website-heading" className="mt-16 max-w-3xl">
+            <h2 id="website-heading" className={heading}>
+              {websiteCta.title}
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">{websiteCta.body}</p>
+            <p className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link href={websitesPage.path} className={textLink}>
+                {websiteCta.pageLabel}
+              </Link>
+              <Link href={websiteContactHref} className={textLink}>
+                {websiteCta.contactLabel}
+              </Link>
+            </p>
           </section>
 
           <section

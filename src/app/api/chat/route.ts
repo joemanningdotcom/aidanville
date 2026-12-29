@@ -48,7 +48,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: chatPage.empty }, { status: 400 });
   }
 
-  const reply = await answer(messages);
+  const firstReply = messages.filter((message) => message.role === "user").length <= 1;
+  const reply = await answer(messages, firstReply);
   return NextResponse.json({ reply, offerLead: true });
 }
 
@@ -84,9 +85,9 @@ function readMessages(payload: unknown): ChatMessage[] | null {
   return messages;
 }
 
-async function answer(messages: ChatMessage[]): Promise<string> {
+async function answer(messages: ChatMessage[], firstReply: boolean): Promise<string> {
   const latest = messages[messages.length - 1]?.content ?? "";
-  const fallback = groundedChatReply(latest);
+  const fallback = groundedChatReply(latest, firstReply);
 
   const providers = providerOrder();
   if (providers.length === 0) {

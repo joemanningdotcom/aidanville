@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { aiHelpTowns } from "@/config/ai-help";
@@ -10,9 +11,12 @@ import {
   homeFaqs,
   howItWorks,
   site,
+  websiteContactHref,
+  websiteOffers,
   whatIHelpWith,
   type HelpIconName,
 } from "@/config/site";
+import { websitesPage } from "@/config/websites";
 import { PriceLadder } from "@/components/price-ladder";
 import { aiTimeSaver } from "@/config/ai-time-saver";
 import { whichAiTool } from "@/config/which-ai-tool";
@@ -76,6 +80,46 @@ export function HomePage() {
             strokeWidth={3}
             title="A line drawing of Mount Diablo’s twin peaks"
           />
+        </div>
+      </section>
+
+      <section id="websites" className="scroll-mt-24 bg-canvas-deep px-5 py-16 sm:px-8 md:py-24">
+        <div className="mx-auto w-full max-w-6xl">
+          <p className="font-display text-sm font-extrabold uppercase tracking-[0.16em]">
+            Managed websites
+          </p>
+          <h2 className="mt-3 max-w-3xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+            {websitesPage.headline}
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed">{websitesPage.pitch}</p>
+          <p className="mt-4 max-w-2xl text-lg font-semibold leading-relaxed">
+            {websiteOffers.launch.name} is {websiteOffers.launch.pricePhrase}.{" "}
+            {websiteOffers.launch.payment} {websiteOffers.care.name} is{" "}
+            {websiteOffers.care.pricePhrase}. It is the recommended default, and it is still
+            optional. Published fixed prices. No hourly billing.
+          </p>
+          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+            {websitesPage.steps.map((step, index) => (
+              <li key={step.title} className="rounded-3xl border border-line bg-card px-5 py-6">
+                <h3 className="font-display text-xl font-extrabold">
+                  <span aria-hidden="true">{index + 1}. </span>
+                  {step.title}
+                </h3>
+                <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link href={websiteContactHref} className={`btn-solid text-lg ${focusRing}`}>
+              Ask about a website
+            </Link>
+            <Link
+              href={websitesPage.path}
+              className={`rounded-md font-semibold underline underline-offset-4 ${focusRing}`}
+            >
+              See what the website includes
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -266,7 +310,9 @@ export function HomePage() {
               </a>
             </p>
           </div>
-          <ContactForm />
+          <Suspense fallback={<p className="text-lg text-muted">Loading the form…</p>}>
+            <ContactForm />
+          </Suspense>
         </div>
       </section>
     </>

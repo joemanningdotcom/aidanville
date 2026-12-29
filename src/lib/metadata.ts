@@ -25,8 +25,22 @@ export function localBusinessJsonLd() {
       addressRegion: "CA",
       addressCountry: "US",
     },
-    knowsAbout: ["Local tech consulting", "Local AI consulting"],
+    knowsAbout: [
+      "Managed websites",
+      "Web design",
+      "Website management",
+      "Local tech consulting",
+      "Local AI consulting",
+    ],
     makesOffer: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Web design and website management",
+          url: `${site.canonicalUrl}/websites`,
+        },
+      },
       {
         "@type": "Offer",
         itemOffered: {

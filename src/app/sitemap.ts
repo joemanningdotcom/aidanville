@@ -5,9 +5,10 @@ import { chatPage } from "@/config/chat";
 import { consultingPages } from "@/config/consulting";
 import { starterPackPages, starterPacks } from "@/config/starter-packs";
 import { site } from "@/config/site";
+import { pricingPage, websitesPage } from "@/config/websites";
 import { whichAiToolUrl } from "@/config/which-ai-tool";
 
-const updated = "2026-12-28";
+const updated = "2026-12-29";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -16,6 +17,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: updated,
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: websitesPage.url,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: pricingPage.url,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: chatPage.url,

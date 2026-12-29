@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { contact, site } from "@/config/site";
 import { buildContactMailto } from "@/lib/contact-note";
 import { HONEYPOT_FIELD } from "@/lib/honeypot";
@@ -22,7 +23,13 @@ export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [formError, setFormError] = useState("");
-  const [fields, setFields] = useState<Fields>(emptyFields);
+  const searchParams = useSearchParams();
+  const websiteTopic = searchParams.get("topic") === "website";
+  const [fields, setFields] = useState<Fields>(() =>
+    websiteTopic
+      ? { ...emptyFields, message: "I'd like a website I can update by email." }
+      : emptyFields,
+  );
   const [unsent, setUnsent] = useState(false);
   const [unsentKey, setUnsentKey] = useState(0);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");

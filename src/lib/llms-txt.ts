@@ -3,7 +3,8 @@ import { aiHelpHub, aiHelpTowns } from "@/config/ai-help";
 import { aiTimeSaver } from "@/config/ai-time-saver";
 import { aiConsulting, techConsulting } from "@/config/consulting";
 import { starterPackPages, starterPacks } from "@/config/starter-packs";
-import { homeFaqs, howItWorks, site } from "@/config/site";
+import { homeFaqs, howItWorks, site, websiteOffers } from "@/config/site";
+import { pricingPage, websitesPage } from "@/config/websites";
 import { whichAiTool } from "@/config/which-ai-tool";
 
 export function llmsTxt(): string {
@@ -27,14 +28,19 @@ export function llmsTxt(): string {
 
 > ${site.description}
 
-AI Danville is local consulting for tech and AI. Joe Manning lives in Danville and works with small businesses in Danville, Alamo, San Ramon, Pleasanton, Dublin, and Blackhawk and Diablo. He drives over, or works remotely. The published setup prices are fixed. They are not hourly.
+AI Danville builds a website you can update by email. Joe Manning is the one local person in Danville who handles the website and the client’s domain, business email, and other everyday tech, at a published fixed price, with no hourly billing. He also does local consulting for tech and AI. He works with small businesses in Danville, Alamo, San Ramon, Pleasanton, Dublin, and Blackhawk and Diablo. He drives over, or works remotely.
 
 ## Services
 
+- [${websitesPage.headline}](${websitesPage.url}): ${websitesPage.pitch} ${websiteOffers.launch.name} is ${websiteOffers.launch.pricePhrase}. ${websiteOffers.launch.payment} ${websiteOffers.care.name} is ${websiteOffers.care.pricePhrase}. It is the recommended default, and it is still optional.
 - [${techConsulting.headline}](${techConsulting.url}): ${techConsulting.answer}
 - [${aiConsulting.headline}](${aiConsulting.url}): ${aiConsulting.answer}
+- [${pricingPage.headline}](${pricingPage.url}): ${pricingPage.intro}
 
-## Published AI setup prices
+## Published prices
+
+- ${websiteOffers.launch.name}: ${websiteOffers.launch.pricePhrase}. ${websiteOffers.launch.payment} ${websiteOffers.launch.description}
+- ${websiteOffers.care.name}: ${websiteOffers.care.pricePhrase}. ${websiteOffers.care.description}
 
 ${prices}
 

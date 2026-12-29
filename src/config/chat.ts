@@ -5,18 +5,19 @@ export const chatPage = {
   url: `${site.canonicalUrl}/chat`,
   title: "Chat with AI Danville",
   description:
-    "Ask AI Danville’s assistant about local tech and AI consulting in Danville, Alamo, San Ramon, and the Tri-Valley, including the published fixed prices.",
+    "Ask AI Danville’s assistant about managed websites, local tech, and AI consulting in Danville, Alamo, San Ramon, and the Tri-Valley, including the published fixed prices.",
   siteLink: "Main site",
   assistantName: "AI Danville assistant",
   greeting:
-    "Hi. I’m the AI Danville assistant for Joe Manning’s local tech and AI consulting in Danville, Alamo, San Ramon, and the Tri-Valley. Ask me what AI could take off your plate, or tap a question below.",
-  placeholder: "Ask about tech, AI, or prices",
+    "Hi. I’m the AI Danville assistant for Joe Manning. He builds websites you can update by email, and he handles the domain, business email, and other everyday tech around Danville. Ask what you have in mind, or tap a question below.",
+  placeholder: "Ask about a website, tech, AI, or prices",
   send: "Send",
   sending: "Thinking…",
   reachOut: "Have Joe reach out",
   starters: [
     "What could AI take off my plate?",
     "See fixed prices",
+    "Can you build me a website?",
     "I run a local business",
     "Have Joe reach out",
   ],
