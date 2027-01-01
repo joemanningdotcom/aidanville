@@ -38,6 +38,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${site.canonicalUrl}/faq`,
+      lastModified: "2027-01-01",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: chatPage.url,
       lastModified: updated,
       changeFrequency: "monthly",
